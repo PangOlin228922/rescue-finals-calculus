@@ -296,7 +296,7 @@
 
     ex3: () => ({
       type: 'math-input',
-      title: '5-1 例題 3｜三角與 1/x 綜合不定積分',
+      title: '5-1 例題 3｜三角與 $\\frac{1}{x}$ 綜合不定積分',
       mockTitle: '三角與對數不定積分',
       prompt: '求下列不定積分（記得加 `+ C` 與絕對值）：',
       mockPrompt: '求下列不定積分：',
@@ -315,7 +315,7 @@
 
     prac2: () => ({
       type: 'math-input',
-      title: '5-1 練習 2(1) & 2(2)｜三角與一般指數 aˣ 不定積分',
+      title: '5-1 練習 2(1) & 2(2)｜三角與一般指數 $a^x$ 不定積分',
       mockTitle: '三角與指數不定積分',
       prompt: '求下列兩題不定積分（皆須加 `+ C`）：',
       mockPrompt: '求下列兩題不定積分：',
@@ -390,7 +390,7 @@
       const a = randInt(2, 5), b = randInt(2, 6), c = randInt(1, 5);
       return {
         type: 'math-input',
-        title: '無限變形｜多項式與 eˣ 不定積分',
+        title: '無限變形｜多項式與 $e^x$ 不定積分',
         mockTitle: '多項式與指數不定積分',
         prompt: '求下列不定積分（記得加 `+ C`）：',
         mockPrompt: '求下列不定積分：',
@@ -411,7 +411,7 @@
       const a = randInt(2, 5), b = randInt(2, 5), c = randInt(2, 6);
       return {
         type: 'math-input',
-        title: '無限變形｜三角與 1/x 不定積分',
+        title: '無限變形｜三角與 $\\frac{1}{x}$ 不定積分',
         mockTitle: '三角與對數不定積分',
         prompt: '求下列不定積分（記得加 `+ C`）：',
         mockPrompt: '求下列不定積分：',
@@ -453,7 +453,7 @@
     const a = randInt(2, 5), b = randInt(2, 5);
     return {
       type: 'math-input',
-      title: '無限變形｜sec²x 與 csc²x 不定積分',
+      title: '無限變形｜$\\sec^2 x$ 與 $\\csc^2 x$ 不定積分',
       mockTitle: '三角平方不定積分',
       prompt: '求下列不定積分（記得加 `+ C`）：',
       mockPrompt: '求下列不定積分：',
