@@ -183,7 +183,7 @@
 
     neg_trig: () => ({
       type: 'math-input',
-      title: '習題 4-2 #1(5)~(8)｜1/x² 與基礎三角定積分',
+      title: '習題 4-2 #1(5)~(8)｜$\\frac{1}{x^2}$ 與基礎三角定積分',
       mockTitle: '三角與負次方定積分',
       prompt: '計算下列三題定積分值：',
       mockPrompt: '求下列三題定積分值：',
@@ -206,7 +206,7 @@
 
     sec5x: () => ({
       type: 'math-input',
-      title: '習題 4-2 #1(11)｜sec 5x tan 5x 定積分',
+      title: '習題 4-2 #1(11)｜$\\sec 5x\\tan 5x$ 定積分',
       mockTitle: '三角定積分計算',
       prompt: '計算下列定積分值：',
       mockPrompt: '求下列定積分值：',
@@ -317,7 +317,7 @@
       const ans = b - a;
       return {
         type: 'math-input',
-        title: '無限變形｜1/x 定積分',
+        title: '無限變形｜$\\frac{1}{x}$ 定積分',
         mockTitle: '對數定積分',
         prompt: '計算下列定積分值：',
         mockPrompt: '求下列定積分值：',
@@ -336,7 +336,7 @@
       const val = 2 * Math.sqrt(c + 1);
       return {
         type: 'math-input',
-        title: '無限變形｜FTC 變下限求值 f\'(1)',
+        title: '無限變形｜FTC 變下限求值 $f\'(1)$',
         mockTitle: '積分函數導數求值',
         prompt: `令 $f(t) = \\displaystyle\\int_{-t^2}^0 \\sqrt{${c} + x^2}\\,dx$，求 $f'(1)$ 之值：`,
         mockPrompt: `令 $f(t) = \\displaystyle\\int_{-t^2}^0 \\sqrt{${c} + x^2}\\,dx$，求 $f'(1)$：`,
@@ -352,7 +352,7 @@
     const k = randInt(2, 5);
     return {
       type: 'math-input',
-      title: '無限變形｜sin(kx) cos(kx) 或冪次積',
+      title: '無限變形｜$\\sin(kx)\\cos(kx)$ 或冪次積',
       mockTitle: '定積分計算',
       prompt: `計算 $\\displaystyle\\int_0^{\\frac{\\pi}{2}} ${k}\\sin x\\cos x\\,dx$（提示：考慮 $\\sin^2 x$ 之微分）：`,
       mockPrompt: `求定積分 $\\displaystyle\\int_0^{\\frac{\\pi}{2}} ${k}\\sin x\\cos x\\,dx$：`,
