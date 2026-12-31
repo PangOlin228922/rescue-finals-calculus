@@ -223,8 +223,8 @@
         title: '🔥 小考2 #6 / 習4-3 #3(1)',
         tex: '\\int_{-\\frac{\\pi}{4}}^{\\frac{\\pi}{4}} (\\tan^{2011} x^{99} + x^7)\\,dx',
         terms: [
-          { t: '\\tan^{2011}(x^{99})', parity: '奇函數', keep: false, reason: '(-x)^{99}=-x^{99},\\;\\tan(-u)=-\\tan u,\\;(-1)^{2011}=-1' },
-          { t: 'x^7', parity: '奇函數', keep: false, reason: '(-x)^7 = -x^7' }
+          { t: '\\tan^{2011}(x^{99})', parity: '奇函數', keep: false, reason: '$(-x)^{99}=-x^{99},\\;\\tan(-u)=-\\tan u,\\;(-1)^{2011}=-1$' },
+          { t: 'x^7', parity: '奇函數', keep: false, reason: '$(-x)^7 = -x^7$' }
         ],
         res: '0'
       },
@@ -232,9 +232,9 @@
         title: '🔥 小考2 #27',
         tex: '\\int_{-2}^2 (3x^2 - 2x + 2\\sin(x^5))\\,dx',
         terms: [
-          { t: '3x^2', parity: '偶函數', keep: true, reason: '3(-x)^2 = 3x^2 \\implies 2\\int_0^2 3x^2\\,dx = 16' },
-          { t: '-2x', parity: '奇函數', keep: false, reason: '-2(-x) = +2x = -(-2x)' },
-          { t: '2\\sin(x^5)', parity: '奇函數', keep: false, reason: '2\\sin((-x)^5) = -2\\sin(x^5)' }
+          { t: '3x^2', parity: '偶函數', keep: true, reason: '$3(-x)^2 = 3x^2 \\implies 2\\int_0^2 3x^2\\,dx = 16$' },
+          { t: '-2x', parity: '奇函數', keep: false, reason: '$-2(-x) = +2x = -(-2x)$' },
+          { t: '2\\sin(x^5)', parity: '奇函數', keep: false, reason: '$2\\sin((-x)^5) = -2\\sin(x^5)$' }
         ],
         res: '16'
       },
@@ -242,9 +242,9 @@
         title: '🔥 小考2 #28 / 習4-3 #1(5)',
         tex: '\\int_{-11}^{11} (x^{99} + x + 11)\\,dx',
         terms: [
-          { t: 'x^{99}', parity: '奇函數', keep: false, reason: '奇數次方直接砍成 0' },
-          { t: 'x', parity: '奇函數', keep: false, reason: '奇數次方直接砍成 0' },
-          { t: '11', parity: '偶函數（常數）', keep: true, reason: '2\\int_0^{11} 11\\,dx = 2\\times 11\\times 11 = 242' }
+          { t: 'x^{99}', parity: '奇函數', keep: false, reason: '奇數次方直接砍成 $0$' },
+          { t: 'x', parity: '奇函數', keep: false, reason: '奇數次方直接砍成 $0$' },
+          { t: '11', parity: '偶函數（常數）', keep: true, reason: '$2\\int_0^{11} 11\\,dx = 2\\times 11\\times 11 = 242$' }
         ],
         res: '242'
       },
@@ -252,8 +252,8 @@
         title: '🔥 小考2 #30 / 習4-3 #1(6)',
         tex: '\\int_{-\\frac{\\pi}{4}}^{\\frac{\\pi}{4}} (\\cos 2x + \\sin 2x)\\,dx',
         terms: [
-          { t: '\\cos 2x', parity: '偶函數', keep: true, reason: '\\cos(-2x)=\\cos 2x \\implies 2\\int_0^{\\pi/4}\\cos 2x\\,dx = 1' },
-          { t: '\\sin 2x', parity: '奇函數', keep: false, reason: '\\sin(-2x)=-\\sin 2x \\implies 0' }
+          { t: '\\cos 2x', parity: '偶函數', keep: true, reason: '$\\cos(-2x)=\\cos 2x \\implies 2\\int_0^{\\pi/4}\\cos 2x\\,dx = 1$' },
+          { t: '\\sin 2x', parity: '奇函數', keep: false, reason: '$\\sin(-2x)=-\\sin 2x \\implies 0$' }
         ],
         res: '1'
       }
@@ -273,7 +273,7 @@
                 ${c.terms.map(tm => `
                   <div style="padding:5px 9px;border-radius:7px;background:${tm.keep ? '#f0fdf4' : '#fef2f2'};border:1px solid ${tm.keep ? '#86efac' : '#fca5a5'};">
                     <strong style="color:${tm.keep ? '#15803d' : '#dc2626'};${tm.keep ? '' : 'text-decoration:line-through;'}">${E.renderTex(tm.t)}</strong>
-                    （${E.escHtml(tm.parity)}）→ ${E.renderMathText('$' + tm.reason + '$')}
+                    （${E.escHtml(tm.parity)}）→ ${E.renderMathText(tm.reason)}
                   </div>
                 `).join('')}
               </div>
@@ -356,7 +356,7 @@
 
     hw3_floor_x: () => ({
       type: 'step-blank',
-      title: '習題 4-3 #3(4)｜高斯符號 ∫₋₁² [x] dx 分段拆解',
+      title: '習題 4-3 #3(4)｜高斯符號 $\\int_{-1}^2 [x]\\,dx$ 分段拆解',
       mockTitle: '高斯函數定積分',
       prompt: '依高斯函數 $[x]$ 在每個整數區間的常數值，完成分段定積分計算：',
       mockPrompt: '補齊 $\\displaystyle\\int_{-1}^2 [x]\\,dx$ 的分段積分值：',
@@ -381,7 +381,7 @@
 
     hw3_floor_x2: () => ({
       type: 'math-input',
-      title: '習題 4-3 #3(5)｜進階高斯函數 ∫₀² [x²] dx',
+      title: '習題 4-3 #3(5)｜進階高斯函數 $\\int_0^2 [x^2]\\,dx$',
       mockTitle: '進階高斯函數定積分',
       prompt: '求下列含高斯符號之定積分精確值：',
       mockPrompt: '求下列定積分之精確值（其中 $[\\;]$ 為高斯符號）：',
@@ -542,7 +542,7 @@
     const k = [2, 3, 4][randInt(0, 2)];
     return {
       type: 'math-input',
-      title: '無限變形｜cos x 所圍面積',
+      title: '無限變形｜$\\cos x$ 所圍面積',
       mockTitle: '三角函數區域面積',
       prompt: `求 $y = \\cos x$ 在 $0 \\le x \\le ${k}\\pi$ 與 $x$ 軸所圍之面積：`,
       mockPrompt: `求 $y = \\cos x$ 在 $[0, ${k}\\pi]$ 與 $x$ 軸所圍面積：`,
