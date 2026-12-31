@@ -1521,6 +1521,26 @@
     .acct-rls-note { margin: 0; font-size: 11.5px; color: var(--text-muted); line-height: 1.5; }
 
     /* ==================== 手機版響應式微調 ==================== */
+    .lobby-back-btn {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 800;
+      transition: all 0.14s ease;
+    }
+    .lobby-back-btn:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
     @media (max-width: 640px) {
       body { padding: 10px 10px 36px; }
       .subject-nav-card { padding: 10px 12px; }
@@ -1543,6 +1563,7 @@
     <!-- 頂層七模式導覽列 -->
     <div class="card subject-nav-card">
       <div class="subject-brand">
+        <a class="lobby-back-btn" data-lobby-link href="https://pangolin228922.github.io/rescue-finals-hub/">← 返回大廳</a>
         <span>搶救期末考</span>
         <span class="sub-tag">微積分 3-3 ～ 5-1 七模式實戰</span>
       </div>
@@ -1760,7 +1781,7 @@
 
   <!-- 模組腳本載入 -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
-  <script src="engine.js?v=20261231c"></script>
+  <script src="engine.js?v=20261231d"></script>
   <script src="quiz.js?v=20261231c"></script>
   <script src="quiz_orig.js?v=20261231c"></script>
   <script src="ch3_lhopital.js?v=20261231c"></script>
@@ -1795,6 +1816,10 @@
       };
 
       function bootApp() {
+        const isLocal = window.location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
+        if (isLocal) {
+          document.querySelectorAll('[data-lobby-link]').forEach(a => { a.href = '../../搶救期末考大廳/index.html'; });
+        }
         SUBJECTS.forEach(id => {
           const tab = document.getElementById('btn-subject-' + id);
           if (tab) {
