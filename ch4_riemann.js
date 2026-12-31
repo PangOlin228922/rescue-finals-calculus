@@ -208,7 +208,7 @@
         <div class="table-scroll">
           <table class="grid-table">
             <thead>
-              <tr><th>出處</th><th>題目級數極限</th><th>拆出 $\\frac{k}{n}$ 與 $\\frac{1}{n}$</th><th>對應定積分與答案</th></tr>
+              <tr><th>出處</th><th>題目級數極限</th><th>${E.renderMathText('拆出 $\\frac{k}{n}$ 與 $\\frac{1}{n}$')}</th><th>對應定積分與答案</th></tr>
             </thead>
             <tbody>
               <tr>
@@ -239,7 +239,7 @@
           </table>
         </div>
         <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;padding:10px 13px;font-size:13px;line-height:1.8;">
-          ${E.renderMathText('<strong>📌 習題 4-1 必背三大級數和公式：</strong><br>① $\\displaystyle\\sum_{i=1}^n i = \\frac{n(n+1)}{2}$　② $\\displaystyle\\sum_{i=1}^n i^2 = \\frac{n(n+1)(2n+1)}{6}$　③ $\\displaystyle\\sum_{i=1}^n i^3 = \\frac{n^2(n+1)^2}{4}$')}
+          ${E.renderMathText('**📌 習題 4-1 必背三大級數和公式：**\n① $\\displaystyle\\sum_{i=1}^n i = \\frac{n(n+1)}{2}$　② $\\displaystyle\\sum_{i=1}^n i^2 = \\frac{n(n+1)(2n+1)}{6}$　③ $\\displaystyle\\sum_{i=1}^n i^3 = \\frac{n^2(n+1)^2}{4}$')}
         </div>
       </div>
     `;
@@ -274,7 +274,7 @@
 
     hw41_1_step: () => ({
       type: 'step-blank',
-      title: '習題 4-1 #1(1)｜黎曼和四步驟定義求 ∫₀¹ x dx',
+      title: '習題 4-1 #1(1)｜黎曼和四步驟定義求 $\\int_0^1 x\\,dx$',
       mockTitle: '黎曼和四步驟推導',
       prompt: '依習題 4-1 標準四步驟（正則分割＋右端點），補齊計算 $\\displaystyle\\int_0^1 x\\,dx$ 的空格：',
       mockPrompt: '補齊利用右端點黎曼和計算 $\\displaystyle\\int_0^1 x\\,dx$ 的各步驟空格：',
@@ -329,7 +329,7 @@
 
     hw41_4_step: () => ({
       type: 'step-blank',
-      title: '習題 4-1 #1(4)｜黎曼和求 ∫₀⁴ x² dx',
+      title: '習題 4-1 #1(4)｜黎曼和求 $\\int_0^4 x^2\\,dx$',
       mockTitle: '二次函數黎曼和',
       prompt: '補齊利用右端點黎曼和計算 $\\displaystyle\\int_0^4 x^2\\,dx$ 的關鍵步驟：',
       mockPrompt: '補齊 $\\displaystyle\\int_0^4 x^2\\,dx$ 的黎曼和推導：',
@@ -354,7 +354,7 @@
 
     hw41_5_step: () => ({
       type: 'step-blank',
-      title: '習題 4-1 #1(5) / 小考 2 #24｜區域 R 面積 ∫₀³ x³ dx',
+      title: '習題 4-1 #1(5) / 小考 2 #24｜區域 $R$ 面積 $\\int_0^3 x^3\\,dx$',
       mockTitle: '三次函數區域面積',
       prompt: '求區域 $R = \\{(x,y)\\mid 0\\le x\\le 3,\\; 0\\le y\\le x^3\\}$ 的面積（補齊黎曼和步驟與最終面積）：',
       mockPrompt: '求 $R = \\{(x,y)\\mid 0\\le x\\le 3,\\; 0\\le y\\le x^3\\}$ 的黎曼和係數與面積：',
