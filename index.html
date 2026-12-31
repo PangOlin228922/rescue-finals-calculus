@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>搶救期末考｜微積分互動闖關平台</title>
+  <meta name="description" content="搶救微積分期末考！專攻教授愛出小考與習題原題特色，涵蓋兩次小考全 50 題原題特訓、Ch3-3 羅必達法則、Ch4-1 黎曼和與定積分、Ch4-2 微積分基本定理、Ch4-3 定積分性質與面積、Ch5-1 不定積分基本公式與第七模式最高規格模擬訓練。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23ffffff'%3E%E2%88%AB%3C/text%3E%3C/svg%3E" />
+  <!-- KaTeX 數學公式排版引擎 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #d9dde5;
+      --border-strong: #9aa3b2;
+      --text: #111827;
+      --text-muted: #525d6f;
+      --ink: #111111;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #93c5fd;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --success-border: #86efac;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --warning-border: #fcd34d;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fca5a5;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --purple-border: #c4b5fd;
+      --hot: #ea580c;
+      --hot-soft: #fff7ed;
+      --hot-border: #fdba74;
+      --math-bg: #f8faff;
+      --star-gold: #f59e0b;
+      --star-empty: #cbd5e1;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 18px 16px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    code, pre, .mono {
+      font-family: "Cascadia Code", "Fira Code", Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .app {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hidden { display: none !important; }
+
+    /* ==================== 頂部主主題導覽列 ==================== */
+    .subject-nav-card {
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, #ffffff 0%, #f8faff 100%);
+      border-color: #cbd5e1;
+    }
+
+    .subject-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: 0.02em;
+    }
+
+    .subject-brand .sub-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .subject-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .subject-tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: inherit;
+    }
+
+    .subject-tab:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .subject-tab.active {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      border-color: #1d4ed8;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.25);
+    }
+
+    .subject-tab.hot-tab {
+      border-color: var(--hot-border);
+      color: #c2410c;
+      background: var(--hot-soft);
+    }
+
+    .subject-tab.hot-tab.active {
+      background: linear-gradient(135deg, #ea580c, #dc2626);
+      border-color: #c2410c;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.3);
+    }
+
+    .subject-tab.mock-tab {
+      border-color: #fca5a5;
+      color: #991b1b;
+      background: #fef2f2;
+    }
+
+    .subject-tab.mock-tab.active {
+      background: linear-gradient(135deg, #991b1b, #4c1d95);
+      border-color: #7f1d1d;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(153, 27, 27, 0.3);
+    }
+
+    /* ==================== 主題標題卡與子模式切換 ==================== */
+    .header-card {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .title-group p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .mode-switcher {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: inherit;
+    }
+
+    .mode-btn:hover { color: var(--text); }
+    .mode-btn.active { background: var(--text); color: #ffffff; box-shadow: var(--shadow-sm); }
+    .mode-btn.challenge-active {
+      background: linear-gradient(135deg, #1d4ed8, #4338ca);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
+    }
+
+    /* 通用按鈕與工具列 */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+    }
+
+    .btn:hover:not(:disabled) { background: var(--surface-subtle); border-color: var(--border-strong); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .btn.primary:hover:not(:disabled) { background: #1e40af; }
+    .btn.success { background: var(--success); border-color: var(--success); color: #ffffff; }
+    .btn.success:hover:not(:disabled) { background: #166534; }
+    .btn.hot { background: var(--hot); border-color: var(--hot); color: #ffffff; }
+    .btn.hot:hover:not(:disabled) { background: #c2410c; }
+    .btn.danger:hover:not(:disabled) { color: var(--danger); border-color: var(--danger-border); background: var(--danger-soft); }
+
+    .controls-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #eceff4;
+    }
+
+    .sub-tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: inherit;
+    }
+
+    .sub-tab-btn:hover { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent); }
+    .sub-tab-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    /* ==================== 憤怒鳥風格選關地圖 ==================== */
+    .map-card {
+      padding: 20px 22px 22px;
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 34%, #f8fafc 100%);
+      border-color: #bfdbfe;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .map-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .map-world-title h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .map-world-title p {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .map-summary-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .star-counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      color: #b45309;
+      font-size: 13.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    @media (max-width: 720px) {
+      .map-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    }
+
+    @keyframes tileShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    @keyframes frontierGlow {
+      0%, 100% { box-shadow: 0 5px 0 #1e3a8a, 0 0 0 0 rgba(37, 99, 235, 0.35); }
+      50% { box-shadow: 0 5px 0 #1e3a8a, 0 0 0 6px rgba(37, 99, 235, 0); }
+    }
+
+    .level-tile {
+      position: relative;
+      appearance: none;
+      border: 2px solid transparent;
+      border-radius: 15px;
+      padding: 12px 8px 10px;
+      min-height: 102px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      font-family: inherit;
+      user-select: none;
+    }
+
+    .level-tile.cleared {
+      background: linear-gradient(180deg, #ffffff 0%, #fef9c3 100%);
+      border-color: #f59e0b;
+      box-shadow: 0 5px 0 #d97706, 0 8px 16px rgba(217, 119, 6, 0.14);
+      color: #78350f;
+    }
+    .level-tile.cleared:hover { transform: translateY(-3px); }
+
+    .level-tile.current {
+      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+      border-color: #1e40af;
+      color: #ffffff;
+      animation: frontierGlow 2.2s infinite;
+    }
+    .level-tile.current:hover { transform: translateY(-3px); filter: brightness(1.05); }
+
+    .level-tile.locked {
+      background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+      border-color: #cbd5e1;
+      box-shadow: 0 4px 0 #94a3b8;
+      color: #64748b;
+      cursor: not-allowed;
+      opacity: 0.82;
+    }
+    .level-tile.locked.shake { animation: tileShake 0.35s ease; }
+
+    .tile-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .level-tile.cleared .tile-tag { background: rgba(245, 158, 11, 0.18); color: #92400e; }
+    .level-tile.current .tile-tag { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+    .level-tile.locked .tile-tag { background: rgba(148, 163, 184, 0.22); color: #64748b; }
+
+    .tile-number { font-size: 28px; font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .tile-lock { font-size: 22px; line-height: 1.1; }
+    .tile-stars { display: flex; align-items: center; gap: 3px; font-size: 15px; line-height: 1; }
+    .star-on { color: #f59e0b; }
+    .star-off { color: rgba(148, 163, 184, 0.55); }
+    .level-tile.current .star-off { color: rgba(255, 255, 255, 0.45); }
+
+    .map-toast {
+      display: none;
+      padding: 9px 14px;
+      border-radius: 9px;
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      color: var(--warning);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .map-toast.visible { display: block; }
+
+    .map-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .world-pager { display: inline-flex; align-items: center; gap: 8px; }
+    .world-page-label { font-size: 13px; font-weight: 700; color: var(--text); min-width: 145px; text-align: center; }
+
+    .hint-roadmap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .roadmap-pill {
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    /* ==================== 闖關任務卡與互動答題區 ==================== */
+    .challenge-card {
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-color: #c7d2fe;
+      background: linear-gradient(180deg, #f8faff 0%, #ffffff 42%);
+    }
+
+    .challenge-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .level-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .level-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #111827;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .tier-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .tier-pill.tier-hard { border-color: var(--warning-border); background: var(--warning-soft); color: var(--warning); }
+    .tier-pill.tier-extreme { border-color: var(--danger-border); background: var(--danger-soft); color: var(--danger); }
+
+    .source-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .source-pill.quiz { background: #fff7ed; border: 1px solid #fdba74; color: #c2410c; }
+    .source-pill.hw { background: #eff6ff; border: 1px solid #93c5fd; color: #1d4ed8; }
+    .source-pill.var { background: #f5f3ff; border: 1px solid #c4b5fd; color: #6d28d9; }
+
+    .assist-meter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .assist-dots { display: inline-flex; gap: 3px; }
+    .assist-dot { width: 7px; height: 7px; border-radius: 50%; background: #e2e8f0; }
+    .assist-dot.on { background: var(--accent); }
+    .assist-dot.on.low { background: var(--warning); }
+
+    .challenge-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .challenge-metrics strong { color: var(--text); font-variant-numeric: tabular-nums; }
+
+    .puzzle-head { display: flex; flex-direction: column; gap: 6px; }
+    .puzzle-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .puzzle-title { font-size: 17px; font-weight: 800; color: #0f172a; margin: 0; }
+    .puzzle-prompt { font-size: 14.5px; color: #1e293b; line-height: 1.75; margin: 0; }
+
+    /* 數學公式展示卡 */
+    .math-hero-box {
+      background: linear-gradient(180deg, #f8faff 0%, #ffffff 100%);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 18px 20px;
+      text-align: center;
+      overflow-x: auto;
+      font-size: 19px;
+      color: #0f172a;
+    }
+    .math-hero-box .katex-display { margin: 0.25em 0; }
+
+    /* 逐步推導卡片 / 解答框 */
+    .puzzle-hint-box {
+      padding: 11px 14px;
+      border-radius: 9px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.7;
+    }
+
+    .puzzle-solution-box {
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      color: #14532d;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.8;
+      overflow-x: auto;
+    }
+
+    .deriv-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .deriv-step {
+      padding: 7px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid #bbf7d0;
+      overflow-x: auto;
+    }
+
+    .feedback-banner {
+      display: none;
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .feedback-banner.visible { display: flex; }
+    .feedback-banner.success { background: var(--success-soft); border: 1.5px solid var(--success-border); color: var(--success); }
+    .feedback-banner.error { background: var(--danger-soft); border: 1.5px solid var(--danger-border); color: var(--danger); }
+    .feedback-banner.info { background: var(--accent-soft); border: 1.5px solid var(--accent-border); color: var(--accent); }
+
+    .work-card {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eceff4;
+    }
+
+    /* ==================== 數學輸入欄與快捷符號鍵盤 ==================== */
+    .math-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .math-field-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .math-field-label {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #1e293b;
+    }
+
+    .math-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .math-input {
+      flex: 1 1 240px;
+      padding: 10px 13px;
+      border-radius: 9px;
+      border: 1.5px solid #94a3b8;
+      font-family: "Cascadia Code", Consolas, ui-monospace, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.14s, box-shadow 0.14s;
+    }
+
+    .math-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+
+    .math-input.is-ok { border-color: #15803d; background: #f0fdf4; color: #14532d; }
+    .math-input.is-bad { border-color: #dc2626; background: #fef2f2; color: #7f1d1d; }
+
+    .math-live-preview {
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      color: #1e3a8a;
+    }
+
+    .math-live-preview .preview-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: #64748b;
+    }
+
+    .symbol-pad {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+    }
+
+    .symbol-pad-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      margin-right: 2px;
+    }
+
+    .sym-btn {
+      appearance: none;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .sym-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* ==================== 推導步驟填空 (step-blank) ==================== */
+    .step-blank-card {
+      background: #f8faff;
+      border: 1.5px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      font-size: 14.5px;
+      line-height: 1.8;
+    }
+
+    .step-num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .inline-blank-input {
+      display: inline-block;
+      min-width: 88px;
+      padding: 4px 9px;
+      margin: 0 3px;
+      border-radius: 7px;
+      border: 2px solid #3b82f6;
+      background: #eff6ff;
+      color: #0f172a;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      outline: none;
+      vertical-align: middle;
+    }
+    .inline-blank-input:focus {
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+    }
+    .inline-blank-input.is-ok { border-color: #15803d; background: #f0fdf4; color: #14532d; }
+    .inline-blank-input.is-bad { border-color: #dc2626; background: #fef2f2; color: #7f1d1d; }
+
+    .token-bank {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px dashed var(--accent-border);
+    }
+
+    .token-bank-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-right: 4px;
+    }
+
+    .token-chip {
+      appearance: none;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .token-chip:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* ==================== 互動表格、選項、配對、沙盒、SVG ==================== */
+    .visual-stage {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .table-scroll { width: 100%; overflow-x: auto; }
+
+    .grid-table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 13.5px;
+    }
+
+    .grid-table th, .grid-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 11px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .grid-table th {
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 800;
+      font-size: 12.5px;
+    }
+
+    .grid-table td.row-head {
+      background: #f8fafc;
+      font-weight: 800;
+      color: #334155;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .cell-input {
+      width: 96px;
+      max-width: 100%;
+      padding: 5px 7px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 6px;
+      text-align: center;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .cell-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16); }
+    .cell-input.wide { width: 148px; }
+    .cell-input.is-ok { border-color: #15803d; background: #f0fdf4; color: #14532d; }
+    .cell-input.is-bad { border-color: #dc2626; background: #fef2f2; color: #7f1d1d; }
+
+    .choice-list { display: flex; flex-direction: column; gap: 9px; }
+
+    .choice-opt {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: inherit;
+    }
+    .choice-opt:hover:not(:disabled) { border-color: #2563eb; background: #eff6ff; }
+    .choice-opt.is-selected { border-color: #2563eb; background: #dbeafe; color: #1e3a8a; }
+    .choice-opt.is-correct { background: #dcfce7; border-color: #15803d; color: #14532d; }
+    .choice-opt.is-wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .choice-opt.is-selected .opt-letter { background: #2563eb; color: #ffffff; }
+    .choice-opt.is-correct .opt-letter { background: #15803d; color: #ffffff; }
+    .choice-opt.is-wrong .opt-letter { background: #dc2626; color: #ffffff; }
+
+    /* 配對題（含選項參考卡 + 下拉選單） */
+    .match-legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+    }
+    .match-legend-item {
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .match-legend-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 6px;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .match-list { display: flex; flex-direction: column; gap: 10px; }
+    .match-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+    }
+    .match-left { font-size: 15px; font-weight: 700; color: #0f172a; overflow-x: auto; }
+    .match-select {
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1.5px solid #94a3b8;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 13.5px;
+      font-weight: 700;
+      min-width: 210px;
+      font-family: inherit;
+    }
+    .match-select.is-ok { border-color: #15803d; background: #f0fdf4; color: #14532d; }
+    .match-select.is-bad { border-color: #dc2626; background: #fef2f2; color: #7f1d1d; }
+
+    /* 沙盒卡片元件 */
+    .sandbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .sandbox-panel {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sandbox-panel h3 { margin: 0; font-size: 15px; font-weight: 800; color: #0f172a; }
+
+    .pill-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .svg-box {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow-x: auto;
+      padding: 10px;
+      text-align: center;
+    }
+    .svg-box svg { max-width: 100%; height: auto; display: inline-block; }
+
+    /* 速刷翻卡 / 小考原題卡片牆 */
+    .flash-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 12px;
+    }
+
+    .flash-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: border-color 0.14s, box-shadow 0.14s;
+    }
+    .flash-card:hover { border-color: #93c5fd; box-shadow: var(--shadow-sm); }
+    .flash-card.starred { border-color: #f59e0b; background: #fffdf5; }
+
+    .flash-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .flash-q {
+      padding: 10px;
+      border-radius: 8px;
+      background: #f8faff;
+      border: 1px solid #e2e8f0;
+      overflow-x: auto;
+      font-size: 15px;
+      text-align: center;
+    }
+
+    .flash-ans {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #14532d;
+      overflow-x: auto;
+    }
+
+    /* ==================== 第七模式：模擬訓練 ==================== */
+    .mock-banner {
+      padding: 12px 16px;
+      border-color: #991b1b;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #4c1d95 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mock-banner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mock-banner-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .mock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+    .mock-pill.strict { background: #dc2626; }
+
+    .mock-decoy-bar {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 6px 10px;
+      line-height: 1.5;
+    }
+
+    .mock-result-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .mock-result-bar.success { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+    .mock-result-bar.error { background: #fee2e2; color: #7f1d1d; border: 1px solid #fca5a5; }
+
+    .mock-hero {
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .mock-hero-head h1 { font-size: 22px; margin: 0 0 6px; }
+    .mock-hero-head p { margin: 0; color: var(--text-muted); font-size: 14px; line-height: 1.65; }
+
+    .mock-scope-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mock-scope-btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: inherit;
+    }
+    .mock-scope-btn:hover { border-color: #93c5fd; background: #eff6ff; color: #1d4ed8; }
+    .mock-scope-btn.active {
+      border-color: #991b1b;
+      background: #fef2f2;
+      color: #991b1b;
+      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.14);
+    }
+
+    .mock-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 10px;
+    }
+    .mock-stat-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mock-stat-label { font-size: 12px; color: var(--text-muted); font-weight: 700; }
+    .mock-stat-val { font-size: 22px; font-weight: 900; color: var(--text); font-variant-numeric: tabular-nums; }
+
+    .mock-rules-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mock-rule-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    /* 模擬訓練進行中：嚴格隱藏教學說明、來源標籤、提示按鈕、解答按鈕與候選提示庫 */
+    .mock-exam-active > div[id^="subject-"] > .header-card,
+    .mock-exam-active .challenge-top,
+    .mock-exam-active .source-pill,
+    .mock-exam-active .token-bank,
+    .mock-exam-active .puzzle-hint-box,
+    .mock-exam-active .puzzle-solution-box,
+    .mock-exam-active .btn-mod-hint,
+    .mock-exam-active .btn-mod-solution,
+    .mock-exam-active .btn-mod-reroll,
+    .mock-exam-active .btn-mod-next {
+      display: none !important;
+    }
+
+    /* ==================== 過關抽考彈窗 (StageQuiz) ==================== */
+    .quiz-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(3px);
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .quiz-modal {
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+
+    .quiz-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .quiz-q-text {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.7;
+    }
+
+    .quiz-explain {
+      padding: 10px 13px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      font-weight: 600;
+    }
+    .quiz-explain.ok { background: #f0fdf4; border: 1px solid #86efac; color: #14532d; }
+    .quiz-explain.bad { background: #fef2f2; border: 1px solid #fca5a5; color: #7f1d1d; }
+
+    /* ==================== 雲端帳號導覽列與彈窗 ==================== */
+    .auth-nav-area {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .auth-status-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .auth-status-chip.guest { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .auth-status-chip.syncing { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
+    .auth-status-chip.synced { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .auth-status-chip.error { background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; }
+
+    .auth-action-btn,
+    .auth-user-btn {
+      appearance: none;
+      border: 1px solid #1d4ed8;
+      background: #1d4ed8;
+      color: #ffffff;
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+    .auth-action-btn:hover { background: #1e40af; }
+
+    .auth-user-btn {
+      background: #0f172a;
+      border-color: #0f172a;
+      max-width: 150px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .auth-user-btn:hover { background: #1e293b; }
+
+    .auth-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1300;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .auth-modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .auth-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .auth-modal-head h3 { margin: 0; font-size: 18px; font-weight: 800; color: var(--text); }
+    .auth-modal-head p { margin: 3px 0 0; font-size: 12.5px; color: var(--text-muted); }
+
+    .auth-close-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .auth-close-btn:hover { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 3px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .auth-tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+    .auth-tab-btn.active { background: var(--accent); color: #ffffff; box-shadow: var(--shadow-sm); }
+
+    .auth-sub-note { margin: 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
+    .auth-form { display: flex; flex-direction: column; gap: 12px; }
+    .auth-field { display: flex; flex-direction: column; gap: 5px; }
+    .auth-field label { font-size: 12.5px; font-weight: 700; color: var(--text); }
+    .auth-field input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 16px;
+      color: var(--text);
+      background: var(--surface);
+      font-family: inherit;
+      outline: none;
+    }
+    .auth-field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12); }
+
+    .auth-msg { padding: 9px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 600; line-height: 1.5; }
+    .auth-msg.info { background: var(--accent-soft); border: 1px solid var(--accent-border); color: #1e40af; }
+    .auth-msg.success { background: var(--success-soft); border: 1px solid var(--success-border); color: var(--success); }
+    .auth-msg.error { background: var(--danger-soft); border: 1px solid var(--danger-border); color: var(--danger); }
+
+    .auth-resend-wrap { display: flex; justify-content: flex-end; }
+    .auth-submit-btn {
+      appearance: none;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .auth-submit-btn:hover { background: #1e40af; }
+    .auth-submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .acct-meta-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .acct-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .acct-meta-label { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+    .acct-meta-val { font-weight: 700; color: var(--text); word-break: break-all; }
+    .acct-name-row { display: flex; gap: 8px; align-items: center; }
+    .acct-name-row input {
+      flex: 1;
+      padding: 7px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      color: var(--text);
+      background: var(--surface);
+      font-family: inherit;
+    }
+    .acct-progress-list { display: flex; flex-direction: column; gap: 7px; }
+    .acct-stat-row {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .acct-stat-title { font-size: 13px; font-weight: 800; color: var(--text); }
+    .acct-stat-vals { display: flex; gap: 10px; font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .acct-stat-vals strong { color: var(--text); }
+    .acct-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 6px; border-top: 1px solid #eceff4; }
+    .acct-rls-note { margin: 0; font-size: 11.5px; color: var(--text-muted); line-height: 1.5; }
+
+    /* ==================== 手機版響應式微調 ==================== */
+    @media (max-width: 640px) {
+      body { padding: 10px 10px 36px; }
+      .subject-nav-card { padding: 10px 12px; }
+      .subject-tab { padding: 6px 9px; font-size: 12px; }
+      .header-card, .map-card, .challenge-card, .work-card { padding: 12px 13px; }
+      .title-group h1 { font-size: 16px; }
+      .mode-btn { padding: 6px 10px; font-size: 12px; }
+      .math-hero-box { padding: 13px 10px; font-size: 16px; }
+      .match-row { flex-direction: column; align-items: stretch; }
+      .match-select { min-width: 0; width: 100%; }
+      .cell-input { width: 70px; font-size: 12px; }
+      .cell-input.wide { width: 110px; }
+      .flash-grid { grid-template-columns: 1fr; }
+      .mock-hero { padding: 16px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- 頂層七模式導覽列 -->
+    <div class="card subject-nav-card">
+      <div class="subject-brand">
+        <span>搶救期末考</span>
+        <span class="sub-tag">微積分 3-3 ～ 5-1 七模式實戰</span>
+      </div>
+      <div class="subject-tabs" role="tablist" aria-label="學習主題切換">
+        <button id="btn-subject-qorig" class="subject-tab hot-tab active" role="tab">🔥 小考原題特訓</button>
+        <button id="btn-subject-lhop" class="subject-tab" role="tab">Ch3-3 羅必達法則</button>
+        <button id="btn-subject-riem" class="subject-tab" role="tab">Ch4-1 黎曼和定義</button>
+        <button id="btn-subject-ftc" class="subject-tab" role="tab">Ch4-2 微積分基本定理</button>
+        <button id="btn-subject-def" class="subject-tab" role="tab">Ch4-3 性質與面積</button>
+        <button id="btn-subject-indef" class="subject-tab" role="tab">Ch5-1 不定積分</button>
+        <button id="btn-subject-mock" class="subject-tab mock-tab" role="tab">模擬訓練</button>
+      </div>
+      <div id="auth-nav-area" class="auth-nav-area"></div>
+    </div>
+
+    <!-- 第七模式：模擬訓練考場橫幅 -->
+    <div id="mock-exam-banner" class="card mock-banner hidden">
+      <div class="mock-banner-top">
+        <div class="mock-banner-badges">
+          <span class="mock-pill strict">模擬訓練｜最高規格</span>
+          <span id="mock-round-badge" class="mock-pill">第 1 題</span>
+          <span id="mock-scope-badge" class="mock-pill">教授權重全範圍</span>
+          <span class="mock-pill">無提示・盲改</span>
+          <span class="mock-pill">⏱ <span id="mock-timer-text">00:00</span></span>
+        </div>
+        <div class="controls-group">
+          <button id="btn-mock-reroll" type="button" class="btn">🎲 換抽一題</button>
+          <button id="btn-mock-exit" type="button" class="btn danger">✕ 結束模擬訓練</button>
+        </div>
+      </div>
+      <div id="mock-decoy-note" class="mock-decoy-bar"></div>
+      <div id="mock-result-bar" class="mock-result-bar hidden">
+        <span id="mock-result-text"></span>
+        <button id="btn-mock-next-q" type="button" class="btn primary hidden">🎲 抽下一題 →</button>
+      </div>
+    </div>
+
+    <!-- 模式 1 ~ 模式 6 主題容器（由各模組透過 CalcEngine 渲染） -->
+    <div id="subject-qorig" style="display:flex;flex-direction:column;gap:14px;"></div>
+    <div id="subject-lhop" class="hidden" style="display:flex;flex-direction:column;gap:14px;"></div>
+    <div id="subject-riem" class="hidden" style="display:flex;flex-direction:column;gap:14px;"></div>
+    <div id="subject-ftc" class="hidden" style="display:flex;flex-direction:column;gap:14px;"></div>
+    <div id="subject-def" class="hidden" style="display:flex;flex-direction:column;gap:14px;"></div>
+    <div id="subject-indef" class="hidden" style="display:flex;flex-direction:column;gap:14px;"></div>
+
+    <!-- 模式 7：模擬訓練首頁儀表板 -->
+    <div id="subject-mock" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card mock-hero">
+        <div class="mock-hero-head">
+          <h1>模擬訓練（期末實戰・教授原題加權盲測）</h1>
+          <p>
+            針對<strong>教授最愛考小考／習題原題（尤其是小考）</strong>的出題特性設計！
+            系統從兩次小考全 50 題原題、Ch3-3～5-1 習題原題與高頻同型變形題中隨機抽取 <strong>1 題</strong>。
+            隱藏動態權重會讓<strong>小考原題</strong>優先出現（每答對一次權重降為 50%），並全程移除提示、出處標籤、標準解答與教學引導，模擬真實考場無輔助答題！
+          </p>
+        </div>
+
+        <div class="mock-rules-list">
+          <span class="mock-rule-chip">🔥 小考原題 2.5× 優先加權</span>
+          <span class="mock-rule-chip">📘 習題原題 1.5× 加權</span>
+          <span class="mock-rule-chip">零提示・無解答・隱藏題源</span>
+          <span class="mock-rule-chip">自動等價數學式判題（1/2 = 0.5, √2 = 2^(1/2)）</span>
+          <span class="mock-rule-chip">答錯不揭露詳解，自行重算排查</span>
+        </div>
+
+        <div>
+          <div style="font-size:12.5px;font-weight:800;color:var(--text-muted);margin-bottom:8px;">選擇盲測題池範圍：</div>
+          <div class="mock-scope-row">
+            <button type="button" class="mock-scope-btn active" data-mock-scope="all">🎯 全範圍教授加權（小考優先）</button>
+            <button type="button" class="mock-scope-btn" data-mock-scope="quiz_only">🔥 純小考原題盲測（兩次小考全 50 題）</button>
+            <button type="button" class="mock-scope-btn" data-mock-scope="hw_only">📘 習題原題盲測（3-3 ～ 5-1 習題）</button>
+          </div>
+        </div>
+
+        <div class="mock-stats-grid">
+          <div class="mock-stat-card">
+            <span class="mock-stat-label">累計作答題數</span>
+            <span id="mock-stat-attempted" class="mock-stat-val">0</span>
+          </div>
+          <div class="mock-stat-card">
+            <span class="mock-stat-label">累計通過題數</span>
+            <span id="mock-stat-passed" class="mock-stat-val">0</span>
+          </div>
+          <div class="mock-stat-card">
+            <span class="mock-stat-label">首次送出即通過率</span>
+            <span id="mock-stat-first-rate" class="mock-stat-val">0%</span>
+          </div>
+          <div class="mock-stat-card">
+            <span class="mock-stat-label">目前連勝</span>
+            <span id="mock-stat-streak" class="mock-stat-val">0</span>
+          </div>
+          <div class="mock-stat-card">
+            <span class="mock-stat-label">歷史最高連勝</span>
+            <span id="mock-stat-best-streak" class="mock-stat-val">0</span>
+          </div>
+        </div>
+
+        <div class="controls-group">
+          <button id="btn-mock-start" type="button" class="btn primary" style="padding:10px 20px;font-size:14.5px;">🎲 立即抽一題開始模擬訓練</button>
+          <button id="btn-mock-reset-stats" type="button" class="btn danger">重置模擬戰績</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 過關抽考彈窗 -->
+  <div id="stage-quiz-overlay" class="quiz-overlay hidden" role="dialog" aria-modal="true" aria-label="過關考點抽考">
+    <div class="quiz-modal">
+      <div class="quiz-header">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span id="quiz-subject-badge" class="quiz-badge">考點抽考</span>
+          <span id="quiz-progress-text" style="font-size:12.5px;font-weight:700;color:var(--text-muted);">第 1 / 2 題</span>
+        </div>
+        <button id="btn-quiz-close" type="button" class="btn">關閉</button>
+      </div>
+      <div id="quiz-sec-label" style="font-size:12px;font-weight:700;color:var(--accent);"></div>
+      <div id="quiz-q-text" class="quiz-q-text"></div>
+      <div id="quiz-options" class="choice-list"></div>
+      <div id="quiz-explain" class="quiz-explain hidden"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button id="btn-quiz-next" type="button" class="btn primary hidden">下一題 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 帳號登入／註冊彈窗 -->
+  <div id="auth-modal" class="auth-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="auth-modal-card">
+      <div class="auth-modal-head">
+        <div>
+          <h3 id="auth-modal-title">雲端帳號與進度同步</h3>
+          <p>登入後即可跨裝置自動保存微積分闖關紀錄（與計概／程式設計帳號互通）</p>
+        </div>
+        <button id="btn-auth-close" type="button" class="auth-close-btn" aria-label="關閉">×</button>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button id="auth-tab-login" type="button" class="auth-tab-btn active" role="tab">登入帳號</button>
+        <button id="auth-tab-signup" type="button" class="auth-tab-btn" role="tab">註冊新帳號</button>
+      </div>
+
+      <p id="auth-sub-note" class="auth-sub-note">登入後將自動同步您於各裝置保存的解鎖關卡與星數紀錄（可直接沿用計概／程式設計已註冊帳號）。</p>
+
+      <form id="auth-form" class="auth-form" novalidate>
+        <div id="auth-name-field" class="auth-field hidden">
+          <label for="auth-name-input">顯示暱稱（選填，最多 40 字）</label>
+          <input id="auth-name-input" type="text" maxlength="40" autocomplete="nickname" placeholder="例如：積分戰神" />
+        </div>
+
+        <div class="auth-field">
+          <label for="auth-email-input">電子信箱</label>
+          <input id="auth-email-input" type="email" required autocomplete="email" placeholder="student@example.com" />
+        </div>
+
+        <div class="auth-field">
+          <label for="auth-pass-input">密碼（至少 6 個字元）</label>
+          <input id="auth-pass-input" type="password" required minlength="6" autocomplete="current-password" placeholder="請輸入密碼" />
+        </div>
+
+        <div id="auth-form-msg" class="auth-msg hidden"></div>
+
+        <div id="auth-resend-wrap" class="auth-resend-wrap hidden">
+          <button id="btn-auth-resend" type="button" class="btn">重寄驗證信</button>
+        </div>
+
+        <button id="btn-auth-submit" type="submit" class="auth-submit-btn">登入並載入雲端紀錄</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 受保護的帳號與雲端存檔總覽面板（#account） -->
+  <div id="account-modal" class="auth-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="acct-modal-title">
+    <div class="auth-modal-card">
+      <div class="auth-modal-head">
+        <div>
+          <h3 id="acct-modal-title">我的帳號與雲端存檔</h3>
+          <p>受保護專區・僅限本人登入檢視與管理微積分進度</p>
+        </div>
+        <button id="btn-acct-close" type="button" class="auth-close-btn" aria-label="關閉">×</button>
+      </div>
+
+      <div class="acct-meta-box">
+        <div class="acct-meta-row">
+          <span class="acct-meta-label">登入信箱</span>
+          <span id="acct-email" class="acct-meta-val">-</span>
+        </div>
+        <div class="acct-meta-row">
+          <span class="acct-meta-label">最後同步時間</span>
+          <span id="acct-sync-time" class="acct-meta-val">尚未同步</span>
+        </div>
+        <div class="auth-field" style="margin-top:2px;">
+          <label for="acct-display-name">顯示暱稱</label>
+          <div class="acct-name-row">
+            <input id="acct-display-name" type="text" maxlength="40" placeholder="設定您的暱稱" />
+            <button id="btn-acct-save-name" type="button" class="btn primary">儲存暱稱</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:12.5px;font-weight:800;color:var(--text-muted);margin-bottom:6px;">微積分七模式雲端存檔總覽</div>
+        <div id="acct-progress-summary" class="acct-progress-list"></div>
+      </div>
+
+      <div id="acct-panel-msg" class="auth-msg hidden"></div>
+
+      <div class="acct-actions">
+        <button id="btn-acct-sync-now" type="button" class="btn primary">立即同步至雲端</button>
+        <button id="btn-acct-signout" type="button" class="btn danger">登出帳號</button>
+      </div>
+
+      <p class="acct-rls-note">帳號採用 Supabase Auth 驗證保護，微積分闖關紀錄獨立存放於個人受保護雲端空間（calc_progress，完全不影響計概與程式設計紀錄）；登出時將清除本機快取以保障共用電腦隱私。</p>
+    </div>
+  </div>
+
+  <!-- 模組腳本載入 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
+  <script src="engine.js?v=20261231b"></script>
+  <script src="quiz.js?v=20261231a"></script>
+  <script src="quiz_orig.js?v=20261231a"></script>
+  <script src="ch3_lhopital.js?v=20261231a"></script>
+  <script src="ch4_riemann.js?v=20261231a"></script>
+  <script src="ch4_ftc.js?v=20261231a"></script>
+  <script src="ch4_defint.js?v=20261231a"></script>
+  <script src="ch5_indef.js?v=20261231a"></script>
+  <script src="mock.js?v=20261231a"></script>
+  <script src="auth.js?v=20261231a"></script>
+  <script>
+    (function () {
+      'use strict';
+      const SUBJECTS = ['qorig', 'lhop', 'riem', 'ftc', 'def', 'indef', 'mock'];
+
+      window.switchSubject = function (targetId, opts) {
+        const keepMockTab = opts && opts.keepMockTab;
+        if (!keepMockTab && window.MockTraining && window.MockTraining.isActive() && targetId !== 'mock') {
+          window.MockTraining.exitMock(false);
+        }
+        SUBJECTS.forEach(id => {
+          const panel = document.getElementById('subject-' + id);
+          const tab = document.getElementById('btn-subject-' + id);
+          if (panel) panel.classList.toggle('hidden', id !== targetId);
+          if (tab) {
+            const isTabActive = keepMockTab ? (id === 'mock') : (id === targetId);
+            tab.classList.toggle('active', isTabActive);
+          }
+        });
+        if (targetId === 'mock' && window.MockTraining) {
+          window.MockTraining.render();
+        }
+      };
+
+      function bootApp() {
+        SUBJECTS.forEach(id => {
+          const tab = document.getElementById('btn-subject-' + id);
+          if (tab) {
+            tab.addEventListener('click', function () {
+              if (id === 'mock' && window.MockTraining && window.MockTraining.isActive()) {
+                window.MockTraining.exitMock(true);
+                return;
+              }
+              window.switchSubject(id);
+            });
+          }
+        });
+
+        if (window.StageQuiz) window.StageQuiz.init();
+        if (window.QuizOrigModule) window.QuizOrigModule.init();
+        if (window.LhopitalModule) window.LhopitalModule.init();
+        if (window.RiemannModule) window.RiemannModule.init();
+        if (window.FtcModule) window.FtcModule.init();
+        if (window.DefIntModule) window.DefIntModule.init();
+        if (window.IndefModule) window.IndefModule.init();
+        if (window.MockTraining) window.MockTraining.init();
+        if (window.CloudAuth) window.CloudAuth.init();
+      }
+
+      // 確保 defer 的 KaTeX 載入後再啟動渲染
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootApp);
+      } else {
+        bootApp();
+      }
+    })();
+  </script>
+</body>
+</html>
