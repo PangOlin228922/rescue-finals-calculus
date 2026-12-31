@@ -15,7 +15,7 @@
     {
       id: 'q1_01', exam: 1, no: 1, topic: '3-3 羅必達',
       hwRef: '對應 習題 3-3 #2(5)',
-      title: '小考 1 第 1 題｜三角 0/0 型二次羅必達',
+      title: '小考 1 第 1 題｜三角 $0/0$ 型二次羅必達',
       prompt: '求下列極限值：',
       mathTex: '\\lim_{x \\to \\frac{\\pi}{4}} \\frac{\\sec^2 x - 2\\tan x}{1 + \\cos 4x}',
       mode: 'num', value: 0.5, accept: ['1/2', '0.5'], answerTex: '\\frac{1}{2}',
@@ -30,7 +30,7 @@
     {
       id: 'q1_02', exam: 1, no: 2, topic: '3-3 羅必達',
       hwRef: '對應 習題 3-3 #1(9)',
-      title: '小考 1 第 2 題｜對數 ∞/∞ 型',
+      title: '小考 1 第 2 題｜對數 $\\infty/\\infty$ 型',
       prompt: '求下列右極限值：',
       mathTex: '\\lim_{x \\to 0^+} \\frac{\\ln(e^x - 1)}{\\ln x}',
       mode: 'num', value: 1, accept: ['1'], answerTex: '1',
@@ -44,7 +44,7 @@
     {
       id: 'q1_03', exam: 1, no: 3, topic: '3-3 羅必達',
       hwRef: '小考 1 獨家常考變形',
-      title: '小考 1 第 3 題｜1^∞ 指數型極限',
+      title: '小考 1 第 3 題｜$1^\\infty$ 指數型極限',
       prompt: '試求下列極限值：',
       mathTex: '\\lim_{x \\to 0} (1 + 2x)^{\\frac{1}{3x}}',
       mode: 'num', value: Math.exp(2 / 3), accept: ['e^(2/3)', 'e^2/3'], answerTex: 'e^{\\frac{2}{3}}',
@@ -59,7 +59,7 @@
     {
       id: 'q1_04', exam: 1, no: 4, topic: '3-3 羅必達',
       hwRef: '對應 習題 3-3 #1(3)',
-      title: '小考 1 第 4 題｜變數代換 u = 1/x',
+      title: '小考 1 第 4 題｜變數代換 $u = \\frac{1}{x}$',
       prompt: '求下列極限值：',
       mathTex: '\\lim_{x \\to \\infty} \\frac{\\sin \\frac{1}{x}}{\\tan^{-1} \\frac{1}{x}}',
       mode: 'num', value: 1, accept: ['1'], answerTex: '1',
@@ -73,7 +73,7 @@
     {
       id: 'q1_05', exam: 1, no: 5, topic: '3-3 羅必達',
       hwRef: '對應 習題 3-3 #2(7) 變形',
-      title: '小考 1 第 5 題｜0 · ∞ 型三角乘積',
+      title: '小考 1 第 5 題｜$0\\cdot\\infty$ 型三角乘積',
       prompt: '求下列極限值：',
       mathTex: '\\lim_{x \\to 2} (2 - x)\\tan\\frac{\\pi x}{4}',
       mode: 'num', value: 4 / Math.PI, accept: ['4/pi', '4/Pi'], answerTex: '\\frac{4}{\\pi}',
@@ -87,7 +87,7 @@
     {
       id: 'q1_06', exam: 1, no: 6, topic: '3-3 羅必達',
       hwRef: '小考 1 獨家常考題',
-      title: '小考 1 第 6 題｜∞ − ∞ 型通分',
+      title: '小考 1 第 6 題｜$\\infty - \\infty$ 型通分',
       prompt: '求下列極限值：',
       mathTex: '\\lim_{x \\to 0} \\left(\\frac{1}{\\sin x} - \\frac{1}{x}\\right)',
       mode: 'num', value: 0, accept: ['0'], answerTex: '0',
@@ -102,7 +102,7 @@
     {
       id: 'q1_07', exam: 1, no: 7, topic: '3-3 羅必達',
       hwRef: '對應 習題 3-3 #1(1)',
-      title: '小考 1 第 7 題｜平方三角 0/0 型',
+      title: '小考 1 第 7 題｜平方三角 $0/0$ 型',
       prompt: '求下列極限值：',
       mathTex: '\\lim_{x \\to 0} \\frac{\\sin^2(3x)}{x^2}',
       mode: 'num', value: 9, accept: ['9'], answerTex: '9',
@@ -116,7 +116,7 @@
     {
       id: 'q1_08', exam: 1, no: 8, topic: '3-3 羅必達',
       hwRef: '小考 1 獨家常考題',
-      title: '小考 1 第 8 題｜1^∞ 型配 csc x',
+      title: '小考 1 第 8 題｜$1^\\infty$ 型配 $\\csc x$',
       prompt: '求下列右極限值：',
       mathTex: '\\lim_{x \\to 0^+} (1 - 4x)^{\\csc x}',
       mode: 'num', value: Math.exp(-4), accept: ['e^(-4)', 'e^-4', '1/e^4'], answerTex: 'e^{-4}',
@@ -131,7 +131,7 @@
     {
       id: 'q1_09', exam: 1, no: 9, topic: '3-3 羅必達',
       hwRef: '對應 習題 3-3 #2(6)',
-      title: '小考 1 第 9 題｜∞ · 0 型餘弦極限',
+      title: '小考 1 第 9 題｜$\\infty\\cdot 0$ 型餘弦極限',
       prompt: '求下列極限值：',
       mathTex: '\\lim_{x \\to \\infty} x^2\\left(1 - \\cos\\frac{4}{x}\\right)',
       mode: 'num', value: 8, accept: ['8'], answerTex: '8',
@@ -146,7 +146,7 @@
     {
       id: 'q1_10', exam: 1, no: 10, topic: '3-3 羅必達',
       hwRef: '對應 習題 3-3 #1(6) 變形',
-      title: '小考 1 第 10 題｜1^∞ 型 (1 − 3/x)^(4x)',
+      title: '小考 1 第 10 題｜$1^\\infty$ 型 $(1 - \\frac{3}{x})^{4x}$',
       prompt: '求下列極限值：',
       mathTex: '\\lim_{x \\to \\infty} \\left(1 - \\frac{3}{x}\\right)^{4x}',
       mode: 'num', value: Math.exp(-12), accept: ['e^(-12)', 'e^-12', '1/e^12'], answerTex: 'e^{-12}',
@@ -161,7 +161,7 @@
     {
       id: 'q1_11', exam: 1, no: 11, topic: '3-3 羅必達',
       hwRef: '小考 1 獨家常考題',
-      title: '小考 1 第 11 題｜自然指數 0/0 型',
+      title: '小考 1 第 11 題｜自然指數 $0/0$ 型',
       prompt: '求下列極限值：',
       mathTex: '\\lim_{x \\to 0} \\frac{2e^x + 3e^{-x} - 5}{x}',
       mode: 'num', value: -1, accept: ['-1'], answerTex: '-1',
@@ -175,7 +175,7 @@
     {
       id: 'q1_12', exam: 1, no: 12, topic: '3-3 羅必達',
       hwRef: '小考 1 獨家變形',
-      title: '小考 1 第 12 題｜1^∞ 型負負得正',
+      title: '小考 1 第 12 題｜$1^\\infty$ 型負負得正',
       prompt: '求下列極限值：',
       mathTex: '\\lim_{x \\to \\infty} \\left(1 - \\frac{2}{x}\\right)^{-3x}',
       mode: 'num', value: Math.exp(6), accept: ['e^6', 'e^(6)'], answerTex: 'e^6',
@@ -190,7 +190,7 @@
     {
       id: 'q1_13', exam: 1, no: 13, topic: '3-3 羅必達',
       hwRef: '對應 習題 3-3 #4(3) 類似題',
-      title: '小考 1 第 13 題｜x→1 的 ∞ − ∞ 型',
+      title: '小考 1 第 13 題｜$x\\to 1$ 的 $\\infty - \\infty$ 型',
       prompt: '求下列極限值：',
       mathTex: '\\lim_{x \\to 1} \\left(\\frac{1}{\\ln x} - \\frac{1}{x - 1}\\right)',
       mode: 'num', value: 0.5, accept: ['1/2', '0.5'], answerTex: '\\frac{1}{2}',
@@ -205,7 +205,7 @@
     {
       id: 'q1_14', exam: 1, no: 14, topic: '3-3 羅必達',
       hwRef: '對應 習題 3-3 #4(6)',
-      title: '小考 1 第 14 題｜∞^0 型 (cot x)^(1/ln x)',
+      title: '小考 1 第 14 題｜$\\infty^0$ 型 $(\\cot x)^{1/\\ln x}$',
       prompt: '求下列右極限值：',
       mathTex: '\\lim_{x \\to 0^+} (\\cot x)^{\\frac{1}{\\ln x}}',
       mode: 'num', value: 1 / Math.E, accept: ['1/e', 'e^(-1)', 'e^-1'], answerTex: '\\frac{1}{e}',
@@ -236,7 +236,7 @@
     {
       id: 'q1_16', exam: 1, no: 16, topic: '3-3 羅必達',
       hwRef: '對應 習題 3-3 #1(2)',
-      title: '小考 1 第 16 題｜餘弦平移 0/0 型',
+      title: '小考 1 第 16 題｜餘弦平移 $0/0$ 型',
       prompt: '求下列極限值：',
       mathTex: '\\lim_{x \\to 0} \\frac{3\\cos\\left(x + \\frac{\\pi}{2}\\right)}{2x}',
       mode: 'num', value: -1.5, accept: ['-3/2', '-1.5'], answerTex: '-\\frac{3}{2}',
@@ -250,7 +250,7 @@
     {
       id: 'q1_17', exam: 1, no: 17, topic: '3-3 羅必達',
       hwRef: '對應 習題 3-3 #1(8)',
-      title: '小考 1 第 17 題｜tan x · cot(3x)',
+      title: '小考 1 第 17 題｜$\\tan x\\cdot\\cot(3x)$',
       prompt: '求下列極限值：',
       mathTex: '\\lim_{x \\to \\frac{\\pi}{2}} \\tan x \\cot(3x)',
       mode: 'num', value: 3, accept: ['3'], answerTex: '3',
@@ -265,7 +265,7 @@
     {
       id: 'q1_18', exam: 1, no: 18, topic: '3-3 羅必達',
       hwRef: '小考 1 獨家常考題',
-      title: '小考 1 第 18 題｜指數極限 ∞ · 0 型',
+      title: '小考 1 第 18 題｜指數極限 $\\infty\\cdot 0$ 型',
       prompt: '求極限值：',
       mathTex: '\\lim_{x \\to \\infty} x\\left(2^{\\frac{1}{x}} - 1\\right)',
       mode: 'num', value: Math.LN2, accept: ['ln2', 'ln(2)'], answerTex: '\\ln 2',
@@ -279,7 +279,7 @@
     {
       id: 'q1_19', exam: 1, no: 19, topic: '3-3 羅必達',
       hwRef: '對應 習題 3-3 #2(3) 變形',
-      title: '小考 1 第 19 題｜ln(1+2x) 的 ∞ − ∞ 型',
+      title: '小考 1 第 19 題｜$\\ln(1+2x)$ 的 $\\infty - \\infty$ 型',
       prompt: '求下列極限值：',
       mathTex: '\\lim_{x \\to 0} \\left(\\frac{1}{\\ln(1 + 2x)} - \\frac{1}{2x}\\right)',
       mode: 'num', value: 0.5, accept: ['1/2', '0.5'], answerTex: '\\frac{1}{2}',
@@ -357,7 +357,7 @@
     {
       id: 'q2_04', exam: 2, no: 4, topic: '4-2 FTC',
       hwRef: '對應 習題 4-2 #1(9)',
-      title: '小考 2 第 4 題｜csc²x 定積分',
+      title: '小考 2 第 4 題｜$\\csc^2 x$ 定積分',
       prompt: '求下列定積分值：',
       mathTex: '\\int_{\\frac{\\pi}{4}}^{\\frac{\\pi}{2}} \\csc^2 x\\,dx',
       mode: 'num', value: 1, accept: ['1'], answerTex: '1',
@@ -370,7 +370,7 @@
     {
       id: 'q2_05', exam: 2, no: 5, topic: '4-2 FTC',
       hwRef: '對應 習題 4-2 #1(13)',
-      title: '小考 2 第 5 題｜反割函數 sec⁻¹x 定積分',
+      title: '小考 2 第 5 題｜反割函數 $\\sec^{-1}x$ 定積分',
       prompt: '求下列定積分值：',
       mathTex: '\\int_{-2}^{-1} \\frac{1}{|x|\\sqrt{x^2 - 1}}\\,dx',
       mode: 'num', value: Math.PI / 3, accept: ['pi/3'], answerTex: '\\frac{\\pi}{3}',
@@ -399,7 +399,7 @@
     {
       id: 'q2_07', exam: 2, no: 7, topic: '4-2 FTC',
       hwRef: '對應 習題 4-2 #1(14) 變形',
-      title: '小考 2 第 7 題｜反正弦 sin⁻¹x 定積分',
+      title: '小考 2 第 7 題｜反正弦 $\\sin^{-1}x$ 定積分',
       prompt: '求下列定積分值：',
       mathTex: '\\int_{\\frac{\\sqrt{2}}{2}}^{\\frac{\\sqrt{3}}{2}} \\frac{1}{\\sqrt{1 - x^2}}\\,dx',
       mode: 'num', value: Math.PI / 12, accept: ['pi/12'], answerTex: '\\frac{\\pi}{12}',
@@ -459,7 +459,7 @@
     {
       id: 'q2_10', exam: 2, no: 10, topic: '4-3 性質與面積',
       hwRef: '對應 習題 4-3 #2(3) 變形',
-      title: '小考 2 第 10 題｜cos x 在 [-π/2, π] 所圍面積',
+      title: '小考 2 第 10 題｜$\\cos x$ 在 $[-\\frac{\\pi}{2}, \\pi]$ 所圍面積',
       prompt: '求曲線 $y = \\cos x$ 在 $-\\frac{\\pi}{2} \\le x \\le \\pi$ 及 $x$ 軸所圍之面積：',
       mathTex: 'A = \\int_{-\\frac{\\pi}{2}}^{\\pi} |\\cos x|\\,dx',
       mode: 'num', value: 3, accept: ['3'], answerTex: '3',
@@ -473,7 +473,7 @@
     {
       id: 'q2_11', exam: 2, no: 11, topic: '4-2 FTC',
       hwRef: '小考 2 獨家變下限高頻題',
-      title: '小考 2 第 11 題｜FTC 變下限求值 f\'(1)',
+      title: '小考 2 第 11 題｜FTC 變下限求值 $f\'(1)$',
       prompt: '令 $f(t) = \\displaystyle\\int_{-t^2}^0 \\sqrt{1 + x^2}\\,dx$，求 $f\'(1)$ 之值：',
       mathTex: 'f(t) = \\int_{-t^2}^0 \\sqrt{1 + x^2}\\,dx, \\quad f\'(1) = \\,?',
       mode: 'num', value: 2 * Math.SQRT2, accept: ['2sqrt(2)', '2*sqrt(2)', '2*2^(1/2)', 'sqrt(8)'], answerTex: '2\\sqrt{2}',
@@ -488,7 +488,7 @@
     {
       id: 'q2_12', exam: 2, no: 12, topic: '4-3 性質與面積',
       hwRef: '小考 2 獨家（高斯 + 絕對值）',
-      title: '小考 2 第 12 題｜|x − 1| + [x] 定積分',
+      title: '小考 2 第 12 題｜$|x - 1| + [x]$ 定積分',
       prompt: '其中 $[\\;]$ 表示高斯函數，求下列定積分值：',
       mathTex: '\\int_{-1}^2 (|x - 1| + [x])\\,dx',
       mode: 'num', value: 2.5, accept: ['5/2', '2.5'], answerTex: '\\frac{5}{2}',
@@ -503,7 +503,7 @@
     {
       id: 'q2_13', exam: 2, no: 13, topic: '4-2 FTC',
       hwRef: '對應 習題 4-2 #1(16) 變形',
-      title: '小考 2 第 13 題｜1/x 對數定積分',
+      title: '小考 2 第 13 題｜$\\frac{1}{x}$ 對數定積分',
       prompt: '求下列定積分值：',
       mathTex: '\\int_{e^2}^{e^4} \\frac{1}{x}\\,dx',
       mode: 'num', value: 2, accept: ['2'], answerTex: '2',
@@ -516,7 +516,7 @@
     {
       id: 'q2_14', exam: 2, no: 14, topic: '4-2 FTC',
       hwRef: '對應 習題 4-2 #1(12)',
-      title: '小考 2 第 14 題｜反正切 tan⁻¹x 定積分',
+      title: '小考 2 第 14 題｜反正切 $\\tan^{-1}x$ 定積分',
       prompt: '求下列定積分值：',
       mathTex: '\\int_{-\\sqrt{3}}^1 \\frac{1}{1 + x^2}\\,dx',
       mode: 'num', value: 7 * Math.PI / 12, accept: ['7pi/12', '7*pi/12'], answerTex: '\\frac{7\\pi}{12}',
@@ -573,7 +573,7 @@
     {
       id: 'q2_18', exam: 2, no: 18, topic: '4-2 FTC',
       hwRef: '對應 習題 4-2 #1(10)',
-      title: '小考 2 第 18 題｜csc x cot x 定積分',
+      title: '小考 2 第 18 題｜$\\csc x\\cot x$ 定積分',
       prompt: '求下列定積分值：',
       mathTex: '\\int_{\\frac{\\pi}{4}}^{\\frac{\\pi}{2}} \\csc x \\cot x\\,dx',
       mode: 'num', value: Math.SQRT2 - 1, accept: ['sqrt(2)-1', '2^(1/2)-1'], answerTex: '\\sqrt{2} - 1',
@@ -586,7 +586,7 @@
     {
       id: 'q2_19', exam: 2, no: 19, topic: '4-3 性質與面積',
       hwRef: '對應 習題 4-3 #2(3)',
-      title: '小考 2 第 19 題｜cos x 在 [0, 2π] 所圍面積',
+      title: '小考 2 第 19 題｜$\\cos x$ 在 $[0, 2\\pi]$ 所圍面積',
       prompt: '求曲線 $y = \\cos x$ 在 $0 \\le x \\le 2\\pi$ 及 $x$ 軸所圍之面積：',
       mathTex: 'A = \\int_0^{2\\pi} |\\cos x|\\,dx',
       mode: 'num', value: 4, accept: ['4'], answerTex: '4',
@@ -628,7 +628,7 @@
     {
       id: 'q2_22', exam: 2, no: 22, topic: '4-2 FTC',
       hwRef: '小考 2 獨家（提示反推原函數）',
-      title: '小考 2 第 22 題｜sin x cos x 定積分',
+      title: '小考 2 第 22 題｜$\\sin x\\cos x$ 定積分',
       prompt: '求下列定積分值（提示：考慮 $(\\sin^2 x)$ 之微分）：',
       mathTex: '\\int_0^{\\frac{\\pi}{2}} \\sin x \\cos x\\,dx',
       mode: 'num', value: 0.5, accept: ['1/2', '0.5'], answerTex: '\\frac{1}{2}',
@@ -656,7 +656,7 @@
     {
       id: 'q2_24', exam: 2, no: 24, topic: '4-1 黎曼和',
       hwRef: '對應 習題 4-1 #1(5)',
-      title: '小考 2 第 24 題｜曲線 y = x³ 在 [0, 3] 面積',
+      title: '小考 2 第 24 題｜曲線 $y = x^3$ 在 $[0, 3]$ 面積',
       prompt: '求區域 $R = \\{(x,y) \\mid 0 \\le x \\le 3,\\; 0 \\le y \\le x^3\\}$ 的面積：',
       mathTex: 'A = \\int_0^3 x^3\\,dx',
       mode: 'num', value: 81 / 4, accept: ['81/4', '20.25'], answerTex: '\\frac{81}{4}',
@@ -682,7 +682,7 @@
     {
       id: 'q2_26', exam: 2, no: 26, topic: '4-3 性質與面積',
       hwRef: '對應 習題 4-3 #1(8)',
-      title: '小考 2 第 26 題｜半徑 √2 之半圓面積',
+      title: '小考 2 第 26 題｜半徑 $\\sqrt{2}$ 之半圓面積',
       prompt: '求下列定積分值：',
       mathTex: '\\int_{-\\sqrt{2}}^{\\sqrt{2}} \\sqrt{2 - x^2}\\,dx',
       mode: 'num', value: Math.PI, accept: ['pi'], answerTex: '\\pi',
@@ -738,7 +738,7 @@
     {
       id: 'q2_30', exam: 2, no: 30, topic: '4-3 性質與面積',
       hwRef: '對應 習題 4-3 #1(6)',
-      title: '小考 2 第 30 題｜偶函數 cos 2x + 奇函數 sin 2x',
+      title: '小考 2 第 30 題｜偶函數 $\\cos 2x$ + 奇函數 $\\sin 2x$',
       prompt: '求下列定積分值：',
       mathTex: '\\int_{-\\frac{\\pi}{4}}^{\\frac{\\pi}{4}} (\\cos 2x + \\sin 2x)\\,dx',
       mode: 'num', value: 1, accept: ['1'], answerTex: '1',
@@ -804,9 +804,9 @@
   function toPairPuzzle(itemA, itemB, pairTitle) {
     const srcLabel = `🔥 小考${itemA.exam} 第${itemA.no}、${itemB.no}題原題`;
     const solHtml =
-      `<div><strong>(1) ${E.escHtml(itemA.title)}</strong></div>` +
+      `<div><strong>(1) ${E.renderMathText(itemA.title)}</strong></div>` +
       E.formatStepsHtml(itemA.steps, itemA.answerTex) +
-      `<div style="margin-top:10px;"><strong>(2) ${E.escHtml(itemB.title)}</strong></div>` +
+      `<div style="margin-top:10px;"><strong>(2) ${E.renderMathText(itemB.title)}</strong></div>` +
       E.formatStepsHtml(itemB.steps, itemB.answerTex);
 
     return {
@@ -838,7 +838,7 @@
           accept: itemB.accept
         }
       ],
-      hint: `(1) ${itemA.hint}<br>(2) ${itemB.hint}`,
+      hint: `(1) ${itemA.hint}\n(2) ${itemB.hint}`,
       solutionHtml: solHtml,
       explain: `已一次收服兩題小考${itemA.exam}原題（#${itemA.no} 與 #${itemB.no}）！`
     };
@@ -851,13 +851,13 @@
     { tag: '考1 #11', gen: () => toSinglePuzzle(EXAM1_ITEMS[10]) }, // (2e^x+3e^-x-5)/x
     { tag: '考1 #4', gen: () => toSinglePuzzle(EXAM1_ITEMS[3]) },   // sin(1/x)/atan(1/x)
     { tag: '考1 #2', gen: () => toSinglePuzzle(EXAM1_ITEMS[1]) },   // ln(e^x-1)/ln x
-    { tag: '考1 #3,#10', gen: () => toPairPuzzle(EXAM1_ITEMS[2], EXAM1_ITEMS[9], '小考 1 原題雙連發｜1^∞ 指數型 (#3 & #10)') },
-    { tag: '考1 #12,#15', gen: () => toPairPuzzle(EXAM1_ITEMS[11], EXAM1_ITEMS[14], '小考 1 原題雙連發｜1^∞ 變形 (#12 & #15)') },
+    { tag: '考1 #3,#10', gen: () => toPairPuzzle(EXAM1_ITEMS[2], EXAM1_ITEMS[9], '小考 1 原題雙連發｜$1^\\infty$ 指數型 (#3 & #10)') },
+    { tag: '考1 #12,#15', gen: () => toPairPuzzle(EXAM1_ITEMS[11], EXAM1_ITEMS[14], '小考 1 原題雙連發｜$1^\\infty$ 變形 (#12 & #15)') },
     { tag: '考1 #8', gen: () => toSinglePuzzle(EXAM1_ITEMS[7]) },   // (1-4x)^csc x
-    { tag: '考1 #5,#9', gen: () => toPairPuzzle(EXAM1_ITEMS[4], EXAM1_ITEMS[8], '小考 1 原題雙連發｜0·∞ 型 (#5 & #9)') },
+    { tag: '考1 #5,#9', gen: () => toPairPuzzle(EXAM1_ITEMS[4], EXAM1_ITEMS[8], '小考 1 原題雙連發｜$0\\cdot\\infty$ 型 (#5 & #9)') },
     { tag: '考1 #17,#18', gen: () => toPairPuzzle(EXAM1_ITEMS[16], EXAM1_ITEMS[17], '小考 1 原題雙連發｜三角與指數 (#17 & #18)') },
     { tag: '考1 #6', gen: () => toSinglePuzzle(EXAM1_ITEMS[5]) },   // 1/sin x - 1/x
-    { tag: '考1 #13,#19', gen: () => toPairPuzzle(EXAM1_ITEMS[12], EXAM1_ITEMS[18], '小考 1 原題雙連發｜對數 ∞−∞ 型 (#13 & #19)') },
+    { tag: '考1 #13,#19', gen: () => toPairPuzzle(EXAM1_ITEMS[12], EXAM1_ITEMS[18], '小考 1 原題雙連發｜對數 $\\infty - \\infty$ 型 (#13 & #19)') },
     { tag: '考1 #1', gen: () => toSinglePuzzle(EXAM1_ITEMS[0]) },   // (sec^2 x - 2tan x)/(1+cos4x)
     { tag: '考1 #14', gen: () => toSinglePuzzle(EXAM1_ITEMS[13]) }, // (cot x)^(1/ln x)
     { tag: '考1 #20', gen: () => toSinglePuzzle(EXAM1_ITEMS[19]) }  // sin^6(tan(x^3))/tan^3(sin^3(x^2))
@@ -865,21 +865,21 @@
 
   // World 2 (Lv 16~30): 小考 2 全 30 題排程（每關 1~2 題，完整覆蓋全部 30 題！）
   const WORLD2_PLAN = [
-    { tag: '考2 #1,#13', gen: () => toPairPuzzle(EXAM2_ITEMS[0], EXAM2_ITEMS[12], '小考 2 原題雙連發｜FTC 與 1/x (#1 & #13)') },
+    { tag: '考2 #1,#13', gen: () => toPairPuzzle(EXAM2_ITEMS[0], EXAM2_ITEMS[12], '小考 2 原題雙連發｜FTC 與 $\\frac{1}{x}$ (#1 & #13)') },
     { tag: '考2 #4,#18', gen: () => toPairPuzzle(EXAM2_ITEMS[3], EXAM2_ITEMS[17], '小考 2 原題雙連發｜三角定積分 (#4 & #18)') },
     { tag: '考2 #22,#25', gen: () => toPairPuzzle(EXAM2_ITEMS[21], EXAM2_ITEMS[24], '小考 2 原題雙連發｜基本定積分 (#22 & #25)') },
     { tag: '考2 #24,#29', gen: () => toPairPuzzle(EXAM2_ITEMS[23], EXAM2_ITEMS[28], '小考 2 原題雙連發｜冪次與指數 (#24 & #29)') },
-    { tag: '考2 #7,#17', gen: () => toPairPuzzle(EXAM2_ITEMS[6], EXAM2_ITEMS[16], '小考 2 原題雙連發｜反正弦 sin⁻¹x (#7 & #17)') },
-    { tag: '考2 #5,#21', gen: () => toPairPuzzle(EXAM2_ITEMS[4], EXAM2_ITEMS[20], '小考 2 原題雙連發｜負區間 sec⁻¹x (#5 & #21)') },
+    { tag: '考2 #7,#17', gen: () => toPairPuzzle(EXAM2_ITEMS[6], EXAM2_ITEMS[16], '小考 2 原題雙連發｜反正弦 $\\sin^{-1}x$ (#7 & #17)') },
+    { tag: '考2 #5,#21', gen: () => toPairPuzzle(EXAM2_ITEMS[4], EXAM2_ITEMS[20], '小考 2 原題雙連發｜負區間 $\\sec^{-1}x$ (#5 & #21)') },
     { tag: '考2 #14', gen: () => toSinglePuzzle(EXAM2_ITEMS[13]) }, // tan^-1
     { tag: '考2 #9 題組', gen: () => toSinglePuzzle(EXAM2_ITEMS[8]) }, // 10 分 FTC 5 小題配對
     { tag: '考2 #11', gen: () => toSinglePuzzle(EXAM2_ITEMS[10]) }, // f(t) = int_{-t^2}^0 sqrt(1+x^2) dx, f'(1)
     { tag: '考2 #6,#28', gen: () => toPairPuzzle(EXAM2_ITEMS[5], EXAM2_ITEMS[27], '小考 2 原題雙連發｜奇函數秒殺 (#6 & #28)') },
     { tag: '考2 #27,#30', gen: () => toPairPuzzle(EXAM2_ITEMS[26], EXAM2_ITEMS[29], '小考 2 原題雙連發｜奇偶函數拆解 (#27 & #30)') },
     { tag: '考2 #3,#26', gen: () => toPairPuzzle(EXAM2_ITEMS[2], EXAM2_ITEMS[25], '小考 2 原題雙連發｜半圓幾何面積 (#3 & #26)') },
-    { tag: '考2 #10,#19', gen: () => toPairPuzzle(EXAM2_ITEMS[9], EXAM2_ITEMS[18], '小考 2 原題雙連發｜cos x 面積陷阱 (#10 & #19)') },
+    { tag: '考2 #10,#19', gen: () => toPairPuzzle(EXAM2_ITEMS[9], EXAM2_ITEMS[18], '小考 2 原題雙連發｜$\\cos x$ 面積陷阱 (#10 & #19)') },
     { tag: '考2 #2,#12', gen: () => toPairPuzzle(EXAM2_ITEMS[1], EXAM2_ITEMS[11], '小考 2 原題雙連發｜高斯 + 絕對值 (#2 & #12)') },
-    { tag: '考2 #8,#20', gen: () => toPairPuzzle(EXAM2_ITEMS[7], EXAM2_ITEMS[19], '小考 2 原題雙連發｜|x²−1| 與扇形 (#8 & #20)') }
+    { tag: '考2 #8,#20', gen: () => toPairPuzzle(EXAM2_ITEMS[7], EXAM2_ITEMS[19], '小考 2 原題雙連發｜$|x^2-1|$ 與扇形 (#8 & #20)') }
   ];
 
   // 注意：小考 2 #15, #16, #23（黎曼和三題）安排進 World 3 開頭 Lv 31~33，也在沙盒全 50 題與 Ch4-1 中完整收錄！
@@ -907,7 +907,7 @@
       const prod = a * b;
       return {
         type: 'math-input',
-        title: '小考 1 同型變形｜1^∞ 指數型極限',
+        title: '小考 1 同型變形｜$1^\\infty$ 指數型極限',
         mockTitle: '指數型不定式極限',
         prompt: '求下列極限值：',
         mockPrompt: '求下列極限值：',
@@ -951,7 +951,7 @@
     const k = randInt(2, 6);
     return {
       type: 'math-input',
-      title: '小考 1 同型變形｜平方三角 0/0 極限',
+      title: '小考 1 同型變形｜平方三角 $0/0$ 極限',
       mockTitle: '三角函數極限',
       prompt: '求下列極限值：',
       mockPrompt: '求下列極限值：',
