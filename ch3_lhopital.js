@@ -261,7 +261,7 @@
         { left: '$\\displaystyle\\lim_{x\\to\\infty}\\left(1 - \\frac{1}{2x}\\right)^x$', answer: '1^∞ 型' },
         { left: '$\\displaystyle\\lim_{x\\to 0^+}(\\cot x)^{\\frac{1}{\\ln x}}$', answer: '∞^0 型' }
       ],
-      hint: '把極限值直接代入：分子分母都是 0 就是 0/0；兩個無窮相減是 ∞−∞；底數趨近 1 指數趨近 ∞ 是 1^∞。',
+      hint: '把極限值直接代入：分子分母都是 $0$ 就是 $0/0$；兩個無窮相減是 $\\infty - \\infty$；底數趨近 $1$ 指數趨近 $\\infty$ 是 $1^\\infty$。',
       steps: [
         '$\\frac{0+0}{0} \\Rightarrow 0/0$；$\\frac{-\\infty}{-\\infty} \\Rightarrow \\infty/\\infty$；$0\\cdot\\infty$；$\\infty-\\infty$；$1^\\infty$；$\\infty^0$。'
       ],
@@ -270,8 +270,8 @@
 
     hw1_4_7: () => ({
       type: 'math-input',
-      title: '習題 3-3 #1(4) & #1(7)｜基本 0/0 型',
-      mockTitle: '0/0 型羅必達計算',
+      title: '習題 3-3 #1(4) & #1(7)｜基本 $0/0$ 型',
+      mockTitle: '$0/0$ 型羅必達計算',
       prompt: '使用羅必達法則求下列兩題極限值：',
       mockPrompt: '求下列兩題極限值：',
       sourceType: 'hw', sourceLabel: '📘 習題 3-3 #1(4)、#1(7)',
@@ -291,8 +291,8 @@
 
     hw1_5_6_step: () => ({
       type: 'step-blank',
-      title: '習題 3-3 #1(5)｜1^∞ 型逐步推導填空',
-      mockTitle: '1^∞ 型極限推導',
+      title: '習題 3-3 #1(5)｜$1^\\infty$ 型逐步推導填空',
+      mockTitle: '$1^\\infty$ 型極限推導',
       prompt: '補齊 $\\displaystyle\\lim_{x\\to\\infty}\\left(1 - \\frac{1}{2x}\\right)^x$ 使用羅必達法則的關鍵步驟：',
       mockPrompt: '補齊下方極限推導的空白處：',
       sourceType: 'hw', sourceLabel: '📘 習題 3-3 #1(5)',
@@ -321,8 +321,8 @@
 
     hw1_6: () => ({
       type: 'math-input',
-      title: '習題 3-3 #1(6)｜1^∞ 型 (1 − 4/x)^(3x)',
-      mockTitle: '1^∞ 指數極限',
+      title: '習題 3-3 #1(6)｜$1^\\infty$ 型 $(1 - \\frac{4}{x})^{3x}$',
+      mockTitle: '$1^\\infty$ 指數極限',
       prompt: '求下列極限值：',
       mockPrompt: '求下列極限值：',
       sourceType: 'hw', sourceLabel: '📘 習題 3-3 #1(6)（小考1 #10 原型）',
@@ -339,7 +339,7 @@
 
     hw2_1_7: () => ({
       type: 'math-input',
-      title: '習題 3-3 #2(1) & #2(7)｜三角化簡與 0·∞ 型',
+      title: '習題 3-3 #2(1) & #2(7)｜三角化簡與 $0\\cdot\\infty$ 型',
       mockTitle: '三角極限計算',
       prompt: '求下列兩題極限值：',
       mockPrompt: '求下列兩題極限值：',
@@ -360,8 +360,8 @@
 
     hw2_2_3: () => ({
       type: 'math-input',
-      title: '習題 3-3 #2(2) & #2(3)｜∞ − ∞ 型通分（含極限不存在！）',
-      mockTitle: '∞ − ∞ 型極限',
+      title: '習題 3-3 #2(2) & #2(3)｜$\\infty - \\infty$ 型通分（含極限不存在！）',
+      mockTitle: '$\\infty - \\infty$ 型極限',
       prompt: '求下列兩題極限值（若極限不存在請輸入 `不存在` 或 `DNE`）：',
       mockPrompt: '求下列兩題極限值（若極限不存在請輸入 不存在 或 DNE）：',
       sourceType: 'hw', sourceLabel: '📘 習題 3-3 #2(2)、#2(3)',
@@ -425,8 +425,8 @@
 
     hw4_3_4: () => ({
       type: 'math-input',
-      title: '習題 3-3 #4(3) & #4(4)｜高難度 ∞ − ∞ 型',
-      mockTitle: '進階 ∞ − ∞ 型極限',
+      title: '習題 3-3 #4(3) & #4(4)｜高難度 $\\infty - \\infty$ 型',
+      mockTitle: '進階 $\\infty - \\infty$ 型極限',
       prompt: '求下列兩題進階極限值：',
       mockPrompt: '求下列兩題極限值：',
       sourceType: 'hw', sourceLabel: '📘 習題 3-3 #4(3)、#4(4)',
@@ -446,7 +446,7 @@
 
     hw4_5: () => ({
       type: 'math-input',
-      title: '習題 3-3 #4(5)｜(x + e^x)^(1/x) 經典 1^∞ 型',
+      title: '習題 3-3 #4(5)｜$(x + e^x)^{1/x}$ 經典 $1^\\infty$ 型',
       mockTitle: '指數型不定式極限',
       prompt: '求下列極限值：',
       mockPrompt: '求下列極限值：',
@@ -514,7 +514,7 @@
       const a = randInt(2, 5), b = randInt(2, 5);
       return {
         type: 'math-input',
-        title: '無限變形｜1^∞ 指數型 (1 + ax)^(1/(bx))',
+        title: '無限變形｜$1^\\infty$ 指數型 $(1 + ax)^{1/(bx)}$',
         mockTitle: '指數型極限計算',
         prompt: '求下列極限值：',
         mockPrompt: '求下列極限值：',
@@ -532,7 +532,7 @@
       const ans = (k * k) / 2;
       return {
         type: 'math-input',
-        title: '無限變形｜∞ · 0 型餘弦極限',
+        title: '無限變形｜$\\infty\\cdot 0$ 型餘弦極限',
         mockTitle: '三角函數極限計算',
         prompt: '求下列極限值：',
         mockPrompt: '求下列極限值：',
@@ -551,7 +551,7 @@
       const ans = a - b;
       return {
         type: 'math-input',
-        title: '無限變形｜自然指數 0/0 型',
+        title: '無限變形｜自然指數 $0/0$ 型',
         mockTitle: '指數函數極限計算',
         prompt: '求下列極限值：',
         mockPrompt: '求下列極限值：',
@@ -568,7 +568,7 @@
       const a = [3, 5, 7][randInt(0, 2)];
       return {
         type: 'math-input',
-        title: '無限變形｜指數差 0/0 型',
+        title: '無限變形｜指數差 $0/0$ 型',
         mockTitle: '指數差極限計算',
         prompt: '求下列極限值：',
         mockPrompt: '求下列極限值：',
@@ -584,7 +584,7 @@
     const c = randInt(2, 5);
     return {
       type: 'math-input',
-      title: '無限變形｜0 · ∞ 型 tan 極限',
+      title: '無限變形｜$0\\cdot\\infty$ 型 $\\tan$ 極限',
       mockTitle: '三角乘積極限',
       prompt: '求下列極限值：',
       mockPrompt: '求下列極限值：',
@@ -621,7 +621,7 @@
     id: 'lhop',
     containerId: 'subject-lhop',
     title: 'Ch3-3 羅必達法則（L\'Hôpital\'s Rule）',
-    subtitle: '涵蓋習題 3-3 全四大題（0/0、∞/∞、0·∞、∞−∞、1^∞、∞^0 與失效反例）＋七大不定型逐步拆解器與 1^∞ 動態實驗室。',
+    subtitle: '涵蓋習題 3-3 全四大題（$0/0$、$\\infty/\\infty$、$0\\cdot\\infty$、$\\infty-\\infty$、$1^\\infty$、$\\infty^0$ 與失效反例）＋七大不定型逐步拆解器與 $1^\\infty$ 動態實驗室。',
     storageKey: 'calc_prog_lhop_v1',
     worldNames: [
       '世界 1：📘 習題 3-3 原題完整制霸（第 1–15 關）',
