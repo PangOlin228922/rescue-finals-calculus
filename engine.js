@@ -103,6 +103,23 @@
       .replace(/\b(sin|cos|tan|sec|csc|cot)\b/gi, '\\$1')
       .replace(/\^\(([^)]+)\)/g, '^{$1}')
       .replace(/\^(-?[0-9a-zA-Z]+)/g, '^{$1}');
+    // 將常見簡單分式轉為 \frac{...}{...}（不影響已含 \frac 或複雜多層括號）
+    if (/^-\s*[0-9a-zA-Z\\]+\s*\/\s*[0-9a-zA-Z\\]+$/.test(s)) {
+      const m = s.match(/^-\s*([0-9a-zA-Z\\]+)\s*\/\s*([0-9a-zA-Z\\]+)$/);
+      return `-\\frac{${m[1]}}{${m[2]}}`;
+    }
+    if (/^\(([^()]+)\)\s*\/\s*\(([^()]+)\)$/.test(s)) {
+      const m = s.match(/^\(([^()]+)\)\s*\/\s*\(([^()]+)\)$/);
+      return `\\frac{${m[1]}}{${m[2]}}`;
+    }
+    if (/^\(([^()]+)\)\s*([a-zA-Z]?)\s*\/\s*([0-9a-zA-Z]+)$/.test(s)) {
+      const m = s.match(/^\(([^()]+)\)\s*([a-zA-Z]?)\s*\/\s*([0-9a-zA-Z]+)$/);
+      return `\\frac{(${m[1]})${m[2]}}{${m[3]}}`;
+    }
+    if (/^[0-9a-zA-Z\\]+\s*\/\s*[0-9a-zA-Z\\]+$/.test(s)) {
+      const m = s.match(/^([0-9a-zA-Z\\]+)\s*\/\s*([0-9a-zA-Z\\]+)$/);
+      return `\\frac{${m[1]}}{${m[2]}}`;
+    }
     return s;
   }
 
@@ -612,8 +629,8 @@
         <div class="card header-card">
           <div class="header-top">
             <div class="title-group">
-              <h1>${escHtml(cfg.title)}</h1>
-              <p>${escHtml(cfg.subtitle)}</p>
+              <h1>${renderMathText(cfg.title)}</h1>
+              <p>${renderMathText(cfg.subtitle)}</p>
             </div>
             <div class="mode-switcher" role="tablist">
               <button type="button" class="mode-btn challenge-active" data-role="tab-challenge">闖關模式（無限關 ∞）</button>
@@ -942,7 +959,12 @@
             const chip = document.createElement('button');
             chip.type = 'button';
             chip.className = 'token-chip';
-            chip.innerHTML = typeof tok === 'object' ? renderMathText(tok.label) : escHtml(tok);
+            if (typeof tok === 'object') {
+              chip.innerHTML = renderMathText(tok.label);
+            } else {
+              const previewTex = asciiToPreviewTex(tok);
+              chip.innerHTML = previewTex ? renderTex(previewTex, false) : escHtml(tok);
+            }
             const insertVal = typeof tok === 'object' ? tok.value : tok;
             chip.addEventListener('click', () => {
               const inputs = Array.from(body.querySelectorAll('.inline-blank-input'));
@@ -970,15 +992,70 @@
         p.lines.forEach((line, lIdx) => {
           const row = document.createElement('div');
           row.className = 'step-line';
-          let html = renderMathText(line.text);
-          p.blanks.forEach((b, bIdx) => {
-            const ph = mockMode ? `(${bIdx + 1})` : (b.placeholder || `(${bIdx + 1})`);
-            const w = Math.max(9, Math.min(22, b.width || 12));
-            const inputHtml = `<input type="text" class="inline-blank-input" data-blank-idx="${bIdx}" autocomplete="off" spellcheck="false" style="width:${w}ch" placeholder="${escHtml(ph)}" />`;
-            html = html.replace(`__BLANK_${bIdx}__`, inputHtml);
+          // 先把 __BLANK_i__ 換成不含底線的安全標記，避免 KaTeX 在 \text{...} 內因 _ 產生 ParseError
+          let prepared = String(line.text || '');
+          p.blanks.forEach((_, bIdx) => {
+            prepared = prepared.replace(new RegExp(`__BLANK_${bIdx}__`, 'g'), `CALCBLANK${bIdx}TOKEN`);
           });
-          const badge = line.badge ? `<span class="step-num-badge">${escHtml(line.badge)}</span>` : `<span class="step-num-badge">Step ${lIdx + 1}</span>`;
-          row.innerHTML = `${badge}<span>${html}</span>`;
+
+          const badge = document.createElement('span');
+          badge.className = 'step-num-badge';
+          badge.textContent = line.badge || `Step ${lIdx + 1}`;
+
+          const contentSpan = document.createElement('span');
+          contentSpan.innerHTML = renderMathText(prepared);
+
+          // 清除 KaTeX 隱藏 MathML 內的標記文字，避免重複替換或干擾螢幕閱讀器
+          contentSpan.querySelectorAll('.katex-mathml').forEach(mml => {
+            mml.textContent = mml.textContent.replace(/CALCBLANK\d+TOKEN/g, ' ___ ');
+          });
+
+          // 走訪所有可見文字節點，把安全標記精準替換為可互動 <input>
+          const tokenRe = /CALCBLANK(\d+)TOKEN/g;
+          const walker = document.createTreeWalker(contentSpan, NodeFilter.SHOW_TEXT, null);
+          const textNodes = [];
+          let curNode;
+          while ((curNode = walker.nextNode())) {
+            if (curNode.nodeValue && curNode.nodeValue.includes('CALCBLANK')) {
+              textNodes.push(curNode);
+            }
+          }
+          textNodes.forEach(node => {
+            const val = node.nodeValue;
+            const frag = document.createDocumentFragment();
+            let lastIdx = 0;
+            tokenRe.lastIndex = 0;
+            let m;
+            while ((m = tokenRe.exec(val)) !== null) {
+              if (m.index > lastIdx) {
+                frag.appendChild(document.createTextNode(val.slice(lastIdx, m.index)));
+              }
+              const bIdx = Number(m[1]);
+              const b = p.blanks[bIdx] || {};
+              const ph = mockMode ? `(${bIdx + 1})` : (b.placeholder || `(${bIdx + 1})`);
+              const w = Math.max(7, Math.min(20, b.width || 10));
+              const inp = document.createElement('input');
+              inp.type = 'text';
+              inp.className = 'inline-blank-input';
+              if (node.parentElement && node.parentElement.closest('.katex')) {
+                inp.classList.add('in-katex');
+              }
+              inp.dataset.blankIdx = String(bIdx);
+              inp.autocomplete = 'off';
+              inp.spellcheck = false;
+              inp.style.width = `${w}ch`;
+              inp.placeholder = ph;
+              frag.appendChild(inp);
+              lastIdx = m.index + m[0].length;
+            }
+            if (lastIdx < val.length) {
+              frag.appendChild(document.createTextNode(val.slice(lastIdx)));
+            }
+            node.parentNode.replaceChild(frag, node);
+          });
+
+          row.appendChild(badge);
+          row.appendChild(contentSpan);
           card.appendChild(row);
         });
         body.appendChild(card);
@@ -1117,7 +1194,7 @@
       q('[data-role="unlocked"]').textContent = String(state.unlocked);
       q('[data-role="best-stars"]').textContent = renderStarsText(state.stars[lv] || 0);
 
-      q('[data-role="puzzle-title"]').textContent = currentPuzzle.title;
+      q('[data-role="puzzle-title"]').innerHTML = renderMathText(currentPuzzle.title);
       setSourceBadge(currentPuzzle);
       q('[data-role="puzzle-prompt"]').innerHTML = renderMathText(currentPuzzle.prompt);
       q('[data-role="hint-box"]').classList.add('hidden');
@@ -1357,7 +1434,7 @@
 
       const c = root();
       const q = sel => c.querySelector(sel);
-      q('[data-role="puzzle-title"]').textContent = currentPuzzle.mockTitle || currentPuzzle.title;
+      q('[data-role="puzzle-title"]').innerHTML = renderMathText(currentPuzzle.mockTitle || currentPuzzle.title);
       setSourceBadge(currentPuzzle);
       q('[data-role="puzzle-prompt"]').innerHTML = renderMathText(currentPuzzle.mockPrompt || currentPuzzle.prompt);
       q('[data-role="hint-box"]').classList.add('hidden');
