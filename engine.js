@@ -33,7 +33,14 @@
   function stripInvisible(str) {
     return String(str == null ? '' : str)
       .replace(/[\u200B-\u200F\u202A-\u202E\u2060\uFEFF\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
-      .replace(/[\u00A0\u3000]/g, ' ');
+      .replace(/[\u00A0\u2000-\u200A\u202F\u205F\u3000]/g, ' ');
+  }
+
+  // 全形英數與符號（０-９、Ａ-Ｚ、ａ-ｚ、＋－＊／＾．｜（）等）自動轉半形 ASCII
+  function toHalfWidth(str) {
+    return stripInvisible(str).replace(/[\uFF01-\uFF5E]/g, ch =>
+      String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)
+    );
   }
 
   // ==================== KaTeX 渲染工具 ====================
@@ -43,6 +50,7 @@
       try {
         return window.katex.renderToString(clean, {
           displayMode: !!displayMode,
+          output: 'html',
           throwOnError: false,
           strict: 'ignore'
         });
@@ -93,7 +101,7 @@
 
   // 將使用者輸入的 ASCII 數學式即時轉為大致對應的 TeX 供即時預覽（不影響實際解析）
   function asciiToPreviewTex(raw) {
-    let s = stripInvisible(raw).trim();
+    let s = toHalfWidth(raw).trim();
     if (!s) return '';
     if (/^(不存在|dne|does not exist)$/i.test(s)) return '\\text{不存在 (DNE)}';
     s = s.replace(/−|–/g, '-')
@@ -132,7 +140,7 @@
 
   // ==================== 安全數學表達式解析器（遞迴下降） ====================
   function preprocessMathStr(raw) {
-    let s = stripInvisible(raw).trim();
+    let s = toHalfWidth(raw).trim();
     // 統一符號與全形
     s = s.replace(/[（【［]/g, '(').replace(/[）】］]/g, ')')
       .replace(/[−–—﹣]/g, '-')
@@ -365,7 +373,7 @@
   }
 
   function normalizeSimple(str) {
-    return stripInvisible(str).trim().toLowerCase()
+    return toHalfWidth(str).trim().toLowerCase()
       .replace(/[−–—]/g, '-')
       .replace(/π/g, 'pi')
       .replace(/\s+/g, '');
@@ -947,6 +955,16 @@
           prev.innerHTML = '<span class="preview-tag">預覽</span><span data-pv>—</span>';
 
           inp.addEventListener('focus', () => { lastFocusedInput = inp; });
+          inp.addEventListener('paste', e => {
+            const pasted = (e.clipboardData || window.clipboardData)?.getData('text');
+            if (pasted != null) {
+              const cleaned = toHalfWidth(pasted).replace(/[\r\n\t]+/g, ' ').replace(/\s{2,}/g, ' ').trim();
+              if (cleaned !== pasted) {
+                e.preventDefault();
+                insertAtCursor(inp, cleaned, 0);
+              }
+            }
+          });
           inp.addEventListener('input', () => {
             inp.classList.remove('is-ok', 'is-bad');
             const pvSpan = prev.querySelector('[data-pv]');
